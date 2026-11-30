@@ -67,18 +67,21 @@ const cssUrl=s=>encodeURI(String(s)).replace(/["'()\\]/g,c=>'%'+c.charCodeAt(0).
 const O=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const P=(x,a,b)=>A(x).map(i=>[O(i)[a],O(i)[b]]);
 const sec=(k,f)=>A(O(C[k])[f]);
+// focal points: "X% Y%" with 0-100, anything else is ignored. --pos = desktop/fallback, --pos-m (+ data-pos-m) = phone (<=720px)
+const FOC=v=>{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(S(v).trim());return m&&+m[1]<=100&&+m[2]<=100?m[0]:''};
+const focAttr=(p,pm)=>{p=FOC(p);pm=FOC(pm);return (p||pm?` style="${p?'--pos:'+p+';':''}${pm?'--pos-m:'+pm+';':''}"`:'')+(pm?' data-pos-m':'')};
 
 /* ---------- content -> view data ---------- */
 const ST=O(C.settings),CT=O(ST.contact);
 const SITE={url:S(ST.url),updated:S(ST.updated),contact:{office:O(CT.office),sales:O(CT.sales),careers:O(CT.careers),factories:A(ST.factories).map(O)}};
-const CAPS=sec('capabilities','items').map(c=>({t:c.title,g:c.group,d:c.description,img:c.image}));
+const CAPS=sec('capabilities','items').map(c=>({t:c.title,g:c.group,d:c.description,img:c.image,fp:focAttr(c.imagePos,c.imagePosMobile)}));
 const PORTFOLIO=sec('portfolio','categories').map(p=>({t:p.title,d:p.description,c:A(p.tags)}));
 const PLOGOS=sec('portfolio','logos').map(l=>[l.image,l.name]);
 const CERTS=sec('technologies','badges').map(b=>[b.name,b.description,b.icon]);
-const TECH=sec('technologies','items').map(t=>({k:t.label,t:t.title,d:t.description,img:t.image}));
+const TECH=sec('technologies','items').map(t=>({k:t.label,t:t.title,d:t.description,img:t.image,fp:focAttr(t.imagePos,t.imagePosMobile)}));
 const APPS={};sec('solutions','tabs').forEach(t=>{APPS[S(t.name)]={p:t.intro,i:P(t.items,'title','description'),e:t.enquiryType}});
 const PRODCATS=P(O(C.solutions).categories,'title','description');
-const BRANDS=sec('brands','items').map(b=>({n:b.name,s:b.suffix,tag:b.tagline,logo:b.logo,url:u(b.url),img:b.image,sq:b.imageShape==='Square',since:b.since,d:b.description,col:A(b.collections)}));
+const BRANDS=sec('brands','items').map(b=>({n:b.name,s:b.suffix,tag:b.tagline,logo:b.logo,url:u(b.url),img:b.image,fp:focAttr(b.imagePos,b.imagePosMobile),sq:b.imageShape==='Square',since:b.since,d:b.description,col:A(b.collections)}));
 const ROUTES=P(O(C.routes).items,'title','description');
 const RETAIL=sec('retail','items').map(r=>[r.logo,r.name]);
 const HOTELS=sec('hotels','names');
@@ -108,11 +111,24 @@ const HL={'Open enquiry form':['enquire',''],'Open enquiry form (International)'
 ['about','manufacturing','innovation','products','brands','partnerships','sustainability','careers','contact'].forEach(p=>{HL['Go to '+p.charAt(0).toUpperCase()+p.slice(1)+' page']=['go',p]});HL['Go to Home page']=['go','home'];
 const heroBtn=(cls,label,link)=>{const [k,v]=HL[link]||HL['Open enquiry form'];return k==='go'?`<a class="cta ${cls}" href="${v==='home'?'/':'/'+v}" data-go="${v}">${e(label)}</a>`:k==='scroll'?`<button class="cta ${cls}" data-scroll="${v}">${e(label)}</button>`:`<button class="cta ${cls}" data-enquire="${e(v)}">${e(label)}</button>`};
 {const HS=sec('hero','slides').map(O);if(HS.length){const h=$('#hero');$$('.slide',h).forEach(s=>s.remove());
-  $('.hctl',h).insertAdjacentHTML('beforebegin',HS.map((s,i)=>{const t=i===0?'h1':'h2';return `<div class="slide${i===0?' on':' shade'}" aria-roledescription="slide" aria-label="${i+1} of ${HS.length}"><div class="bg${s.imageFocus==='Soft left crop'?' p-beauty':''}" data-focus="${e(s.imageFocus||'Default')}" style="background-image:url(&quot;${e(cssUrl(im(s.image)))}&quot;)"></div>${s.imageNote?`<span class="cap-note">${e(s.imageNote)}</span>`:''}<div class="txt wrap"><span class="kick">${e(s.kicker)}</span><${t} class="h-xl">${e(s.heading)}</${t}><p class="sub">${e(s.text)}</p><div class="acts">${heroBtn('pri',s.primaryLabel,s.primaryLink)}${heroBtn('sec',s.secondaryLabel,s.secondaryLink)}</div></div></div>`}).join(''));
+  $('.hctl',h).insertAdjacentHTML('beforebegin',HS.map((s,i)=>{const t=i===0?'h1':'h2',fp=FOC(s.imagePos),fm=FOC(s.imagePosMobile);return `<div class="slide${i===0?' on':' shade'}" aria-roledescription="slide" aria-label="${i+1} of ${HS.length}"><div class="bg${s.imageFocus==='Soft left crop'?' p-beauty':''}" data-focus="${e(s.imageFocus||'Default')}"${fp||fm?' data-pos-set':''}${fm?' data-pos-m':''} style="background-image:url(&quot;${e(cssUrl(im(s.image)))}&quot;)${fp?';--pos:'+fp:''}${fm?';--pos-m:'+fm:''}"></div>${s.imageNote?`<span class="cap-note">${e(s.imageNote)}</span>`:''}<div class="txt wrap"><span class="kick">${e(s.kicker)}</span><${t} class="h-xl">${e(s.heading)}</${t}><p class="sub">${e(s.text)}</p><div class="acts">${heroBtn('pri',s.primaryLabel,s.primaryLink)}${heroBtn('sec',s.secondaryLabel,s.secondaryLink)}</div></div></div>`}).join(''));
   $('#bars').innerHTML=HS.map((s,i)=>`<button${i===0?' aria-current="true"':''}><span></span>${e(s.tabLabel)}</button>`).join('')}}
 {const SC=O(C.scale);if(Array.isArray(SC.figures)&&SC.figures.length)$('[data-scale]').innerHTML=SC.figures.map(f=>`<div class="sc rv"><div class="n"><span data-count="${+O(f).value||0}"${O(f).numberStyle==='Thousands separators'?' data-fmt':''}>0</span>${O(f).suffix?`<sup>${e(O(f).suffix)}</sup>`:''}</div><div class="l">${e(O(f).label)}</div></div>`).join('');
   if(Array.isArray(SC.highlights))$('[data-highlights]').innerHTML=SC.highlights.map(x=>`<span class="cert">${e(x)}</span>`).join('');
   if(Array.isArray(SC.keyFacts))$('[data-keyfacts]').innerHTML=SC.keyFacts.map(f=>`<div><b>${e(O(f).value)}</b><span>${e(O(f).label)}</span></div>`).join('')}
+
+/* ---------- banners (content.banners): swap image, alt and focal points; the hard-coded markup is the first-paint default ---------- */
+{const BN=O(C.banners);
+  {const b=O(BN.contactHero),host=$('[data-banner-host="contactHero"]');if(host&&im(b.image)&&!$('[data-banner]',host)){const d=document.createElement('div');d.className='bg';d.dataset.banner='contactHero';host.insertBefore(d,host.firstChild)}}
+  $$('[data-banner]').forEach(el=>{const b=O(BN[el.dataset.banner]);if(!Object.keys(b).length)return;
+    const img=im(b.image),isImg=el.tagName==='IMG',p=FOC(b.imagePos),pm=FOC(b.imagePosMobile);
+    if(img){if(isImg){if(el.getAttribute('src')!==img)el.src=img}else el.style.backgroundImage='url("'+cssUrl(img)+'")';
+      // the partnerships map band (phones) is only meant for the bundled map picture
+      if(el.classList.contains('map')&&img!=='/assets/img/story/global-footprint.jpg')el.classList.remove('map')}
+    if(typeof b.alt==='string'){const al=b.alt.trim();if(isImg)el.alt=al;else if(al){el.setAttribute('role','img');el.setAttribute('aria-label',al)}else{el.removeAttribute('role');el.removeAttribute('aria-label')}}
+    // empty value = keep the built-in default position
+    if(p)el.style.setProperty('--pos',p);
+    if(pm){el.style.setProperty('--pos-m',pm);el.setAttribute('data-pos-m','')}else{el.style.removeProperty('--pos-m');el.removeAttribute('data-pos-m')}})}
 
 /* ---------- rails ---------- */
 function makeRail(host,cardsHTML){
@@ -129,7 +145,7 @@ function makeRail(host,cardsHTML){
   r.addEventListener('click',ev=>{if(moved){ev.preventDefault();ev.stopPropagation();moved=false}},true);
   setTimeout(upd,50);host._upd=upd;return r;
 }
-const capCards=CAPS.map(c=>`<article class="card" data-g="${e(c.g)}"><div class="im"><img src="${e(im(c.img))}" alt="${e(c.t)}" loading="lazy" draggable="false" width="412" height="301"><span class="tg">${e(c.g)}</span></div><h3>${e(c.t)}</h3><p>${e(c.d)}</p><a class="chev" href="/manufacturing" data-go="manufacturing">Learn more</a></article>`).join('');
+const capCards=CAPS.map(c=>`<article class="card" data-g="${e(c.g)}"><div class="im"><img src="${e(im(c.img))}" alt="${e(c.t)}" loading="lazy" draggable="false" width="412" height="301"${c.fp}><span class="tg">${e(c.g)}</span></div><h3>${e(c.t)}</h3><p>${e(c.d)}</p><a class="chev" href="/manufacturing" data-go="manufacturing">Learn more</a></article>`).join('');
 $$('[data-rail="caps"]').forEach((h,i)=>{makeRail(h,capCards);const tabs=$('#capTabs'+(i?'2':''));const G=["All",...new Set(CAPS.map(c=>S(c.g)))];tabs.innerHTML=G.map((g,j)=>`<button aria-pressed="${j===0}">${e(g)}</button>`).join('');$$('button',tabs).forEach(b=>b.onclick=()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.card',h).forEach(c=>c.classList.toggle('hide',b.textContent!=='All'&&c.dataset.g!==b.textContent));$('.rail',h).scrollLeft=0;h._upd()})});
 const bName=b=>S(b.n)+(b.s&&b.s!=="Mattresses"?' '+b.s:'');
 const bMark=b=>b.logo?`<img src="${e(im(b.logo))}" alt="${e(bName(b))}" draggable="false" loading="lazy">`:`<span class="wtxt">${e(b.n)}${b.s?`<small>${e(b.s)}</small>`:''}</span>`;
@@ -162,8 +178,8 @@ $('#prodcats').innerHTML=PRODCATS.map(([t,d])=>td(t,d)).join('');
 $('#whatwedo').innerHTML=WHATWEDO.map(([t,d])=>td(t,d)).join('');
 $('#glance').innerHTML=GLANCE.map(([n,l])=>`<li><b>${e(n)}</b><span>${e(l)}</span></li>`).join('');
 $('#units').innerHTML=SITE.contact.factories.map(f=>td(f.name,f.city)).join('');
-$('#tech').innerHTML=TECH.map((t,i)=>`<article class="feat${i%2?' rev':''}"><div class="fim"><img src="${e(im(t.img))}" alt="${e(t.k)}: ${e(t.t)}" loading="lazy" width="960" height="801"></div><div class="ftx"><span class="kick">${String(i+1).padStart(2,'0')} · ${e(t.k)}</span><h3 class="h-m">${e(t.t)}</h3><p>${e(t.d)}</p></div></article>`).join('');
-$('#brandRows').innerHTML=BRANDS.filter(b=>b.img).map((b,i)=>`<article class="feat${i%2?' rev':''}" id="brand-${e(S(b.n).toLowerCase().replace(/\s+/g,'-'))}"><div class="fim ${b.sq?'sq':'wide'}"><img src="${e(im(b.img))}" alt="${e(bName(b))}" loading="lazy" width="1900" height="650"></div><div class="ftx">${b.logo?`<img class="blogo${b.dark?' dk':''}" src="${e(im(b.logo))}" alt="${e(bName(b))}" width="300" height="109" loading="lazy">`:`<h3 class="h-l">${e(b.n)}</h3>`}<span class="kick">${e(b.tag)}${b.since?' · '+e(b.since):''}</span><p>${e(b.d)}</p>${b.col.length?`<div class="certs" style="margin:1rem 0 1.6rem">${b.col.map(c=>`<span class="cert">${e(c)}</span>`).join('')}</div>`:''}${b.url?`<a class="chev" href="${e(b.url)}" data-brandlink rel="noopener">Visit the ${e(bName(b))} website</a>`:''}</div></article>`).join('');
+$('#tech').innerHTML=TECH.map((t,i)=>`<article class="feat${i%2?' rev':''}"><div class="fim"><img src="${e(im(t.img))}" alt="${e(t.k)}: ${e(t.t)}" loading="lazy" width="960" height="801"${t.fp}></div><div class="ftx"><span class="kick">${String(i+1).padStart(2,'0')} · ${e(t.k)}</span><h3 class="h-m">${e(t.t)}</h3><p>${e(t.d)}</p></div></article>`).join('');
+$('#brandRows').innerHTML=BRANDS.filter(b=>b.img).map((b,i)=>`<article class="feat${i%2?' rev':''}" id="brand-${e(S(b.n).toLowerCase().replace(/\s+/g,'-'))}"><div class="fim ${b.sq?'sq':'wide'}"><img src="${e(im(b.img))}" alt="${e(bName(b))}" loading="lazy" width="1900" height="650"${b.fp}></div><div class="ftx">${b.logo?`<img class="blogo${b.dark?' dk':''}" src="${e(im(b.logo))}" alt="${e(bName(b))}" width="300" height="109" loading="lazy">`:`<h3 class="h-l">${e(b.n)}</h3>`}<span class="kick">${e(b.tag)}${b.since?' · '+e(b.since):''}</span><p>${e(b.d)}</p>${b.col.length?`<div class="certs" style="margin:1rem 0 1.6rem">${b.col.map(c=>`<span class="cert">${e(c)}</span>`).join('')}</div>`:''}${b.url?`<a class="chev" href="${e(b.url)}" data-brandlink rel="noopener">Visit the ${e(bName(b))} website</a>`:''}</div></article>`).join('');
 const ce=S(SITE.contact.careers.email);$('[data-careers-mail]').innerHTML=ce?`Email <a class="chev" href="mailto:${e(encodeURIComponent(ce).replace(/%40/g,'@'))}?subject=Job%20application">${e(ce)}</a> or use the form.`:'';
 $('#tl').innerHTML=JOURNEY.map(([y,v,d])=>`<li><span class="y">${e(y)}</span><div><h3>${e(v)}</h3><p>${e(d)}</p></div></li>`).join('');
 $('#proc').innerHTML=PROC.map(([t,d],i)=>`<li><span class="n">Step ${i+1}</span><h3>${e(t)}</h3><p>${e(d)}</p></li>`).join('');

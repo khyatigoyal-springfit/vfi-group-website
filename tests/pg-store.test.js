@@ -95,6 +95,66 @@ if (!URL_) {
     assert.equal((await s.listRevisions({})).total, 2);
   });
 
+  test('postgres: publish/rollback with fill store the filled version; legacy content is nothing_to_publish', async () => {
+    const path = require('path');
+    const defaults = require('../lib/content/defaults');
+    const { validate } = require('../lib/content/validate');
+    const FX = path.join(__dirname, 'fixtures');
+    const schema = require('./fixtures/schema-focus.json');
+    const legacy = require('./fixtures/content.json');
+    defaults.setPaths({ content: path.join(FX, 'content.json'), schema: path.join(FX, 'schema.json') });
+    try {
+      await reset();
+      const s = createPgStore({ DATABASE_URL: URL_ });
+      await s.ensureReady(); // seeds revision #1 from the legacy fixture (no banners, no focus fields)
+      defaults.setPaths({ content: path.join(FX, 'content-focus.json'), schema: path.join(FX, 'schema-focus.json') });
+      const check = (d) => { const v = validate(d, schema); return v.ok ? null : v.errors; };
+      const fill = defaults.fillContent;
+      const u = null;
+
+      // legacy draft == legacy published: filling alone is not a change
+      let err; try { await s.publish({ user_id: u, note: 'n', check, fill }); } catch (e) { err = e; }
+      assert.equal(err && err.code, 'nothing_to_publish');
+      assert.deepEqual((await s.getContentState()).draft, legacy, 'a refused publish leaves storage untouched');
+
+      // publish with fill: the stored revision (and draft) is the filled version
+      const st = await s.getContentState();
+      const edited = { ...st.draft, settings: { ...st.draft.settings, siteName: 'Filled Co' } };
+      const saved = await s.saveDraft({ data: edited, base_updated_at: st.draft_updated_at, user_id: u });
+      const rev = await s.publish({ user_id: u, note: 'p', base_updated_at: saved.draft_updated_at, check, fill });
+      assert.deepEqual(rev.sections, ['settings'], 'only the real change is reported');
+      const pub = (await s.getPublished()).data;
+      assert.equal(validate(pub, schema).ok, true);
+      assert.ok(pub.banners && 'imagePos' in pub.hero[0] && pub.settings.siteName === 'Filled Co');
+      const row = (await getPool(URL_).query('select data from content_revisions where id = $1', [rev.id])).rows[0].data;
+      assert.deepEqual(row, pub);
+      assert.deepEqual((await s.getContentState()).draft, pub, 'draft carries the filled version too');
+
+      // publish check failure on a filled draft aborts
+      const bad = { ...pub, banners: { ...pub.banners, aboutHero: { ...pub.banners.aboutHero, imagePos: 'left top' } } };
+      const s2 = await s.getContentState();
+      await s.saveDraft({ data: bad, base_updated_at: s2.draft_updated_at, user_id: u });
+      err = null; try { await s.publish({ user_id: u, note: 'x', check, fill }); } catch (e) { err = e; }
+      assert.equal(err && err.code, 'invalid_input');
+
+      // rollback to #1 (lacks banners): new revision and draft are the filled version, and validate
+      const total = (await s.listRevisions({})).total;
+      const rb = await s.rollback({ id: 1, user_id: u, fill });
+      assert.equal((await s.listRevisions({})).total, total + 1);
+      const after = await s.getContentState();
+      const live = (await s.getPublished()).data;
+      assert.equal(after.published_revision, rb.revision.id);
+      assert.deepEqual(after.draft, live);
+      assert.ok(live.banners && 'imagePos' in live.hero[0]);
+      assert.equal(validate(live, schema).ok, true);
+      assert.deepEqual(fill(legacy), live);
+      assert.deepEqual((await s.getRevision(1)).data, legacy, 'the original revision is left as it was');
+      // without fill, behaviour is unchanged (copies the stored revision verbatim)
+      await s.rollback({ id: 1, user_id: u });
+      assert.deepEqual((await s.getPublished()).data, legacy);
+    } finally { defaults.setPaths({ content: path.join(FX, 'content.json'), schema: path.join(FX, 'schema.json') }); }
+  });
+
   test('postgres: db errors surface as code "unavailable" without leaking SQL or hosts', async () => {
     const origErr = console.error; console.error = () => {};
     try {
