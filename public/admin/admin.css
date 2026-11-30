@@ -655,7 +655,7 @@ html{scroll-padding-bottom:calc(var(--bar-h,0px) + 24px)}
   .st-actions{display:contents}
   .st-actions>.btn{grid-row:1;min-height:44px;padding:0 14px;width:auto;white-space:nowrap}
   .st-more{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;padding:0;font-size:22px;line-height:1}
-  .st-more-items{display:none;position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(100% + 8px);flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px -6px rgba(0,0,0,.35);padding:6px;min-width:200px}
+  .st-more-items{display:none;position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(100% + 8px);flex-direction:column-reverse;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px -6px rgba(0,0,0,.35);padding:6px;min-width:200px}
   .st-more-items.open{display:flex}
   .st-more-items .btn{min-height:46px;width:100%;justify-content:flex-start;border:0;background:none;padding:0 14px}
   .st-more-items .btn-text{color:var(--bad)}
