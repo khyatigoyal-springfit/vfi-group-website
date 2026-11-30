@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--font);min-height:100vh}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--font);min-height:100vh;min-height:100svh}
 body.lock{overflow:hidden}
 [hidden]{display:none!important}
 h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
@@ -65,7 +65,7 @@ a{color:var(--marine)}
 /* ---------- shell ---------- */
 .shell{display:block;max-width:1560px;margin:0 auto;min-height:calc(100vh - 60px)}
 .shell.has-nav{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
-.side{background:#fff;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+.side{background:#fff;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:auto}
 .nav-list{display:flex;flex-direction:column;gap:2px}
 .nav-list a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;border-left:3px solid transparent}
 .nav-list a:hover{background:var(--paper)}
@@ -175,7 +175,7 @@ tr.unread .who{font-weight:600}
 
 /* ---------- dialogs ---------- */
 .modal-scrim{position:fixed;inset:0;background:rgba(17,19,21,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.dlg{background:#fff;border-radius:12px;width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.dlg{background:#fff;border-radius:12px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .dlg-sm{max-width:460px}.dlg-md{max-width:620px}.dlg-lg{max-width:900px}
 .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 0}
 .dlg-head h2{font-size:19px;line-height:1.3}

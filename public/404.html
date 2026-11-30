@@ -45,7 +45,7 @@
   <div class="ov-l">
     <div class="ov-top"><a href="/" class="logo" data-go="home"><img class="lg" src="/assets/img/logo-ivory.png" alt="VFI Group" width="345" height="140"></a><button class="icon" id="ovClose" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
     <ol id="ovList"></ol>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap"><button class="cta pri" data-enquire="">Partner with us</button><a class="cta sec" href="/contact" data-go="contact">Contact</a></div>
+    <div class="ov-cta"><button class="cta pri" data-enquire="">Partner with us</button><a class="cta sec" href="/contact" data-go="contact">Contact</a></div>
   </div>
   <div class="ov-r" id="ovPrev"></div>
 </div>
@@ -166,7 +166,7 @@
       <div class="rv"><h3 data-cms="home.pills.3.title">Custom builds</h3><p data-cms="home.pills.3.text">Constructions engineered to a partner’s brief, from comfort profile to finish.</p></div>
       <div class="rv"><h3 data-cms="home.pills.4.title">Roll-packed</h3><p data-cms="home.pills.4.text">Compressed, roll-packed production for efficient storage, shipping and e-commerce delivery.</p></div>
     </div>
-    <div class="certs rv"><span data-cms="home.certs.label" style="font-size:.86rem;color:var(--dk-ink-2);margin-right:.6rem">Technologies and certifications</span><span data-certs style="display:contents"></span></div>
+    <div class="certs rv"><span data-cms="home.certs.label" class="certs-lbl">Technologies and certifications</span><span data-certs style="display:contents"></span></div>
   </div></section>
 
   <section class="pad light" id="solutions" data-sec-target><div class="wrap">
@@ -268,12 +268,12 @@
   <section class="phead plain"><div class="wrap"><span data-cms="brands.hero.kicker" class="kick">Brands we own and make</span><h1 data-cms="brands.hero.heading" class="h-xl">A portfolio built around comfort.</h1><p data-cms="brands.hero.intro" class="sub">There’s comfort in every detail. Each brand keeps its own identity, and VFI Group brings the manufacturing behind them.</p></div></section>
   <section class="pad dark2" style="padding-left:0;padding-right:0"><div data-rail="brands"></div></section>
   <section class="pad light"><div class="wrap" id="brandRows"></div></section>
-  <section class="light" style="padding-bottom:clamp(5rem,9vw,8rem)"><div class="wrap"><span data-cms="brands.architecture.kicker" class="kick">Brand architecture</span><img class="wide" src="/assets/img/story/brand-architecture.jpg" alt="VFI Group brand architecture: Springfit, Simmons Beautyrest, Serta and Organa" loading="lazy" width="1900" height="650"></div></section>
+  <section class="light" style="padding-bottom:clamp(5rem,9vw,8rem)"><div class="wrap"><span data-cms="brands.architecture.kicker" class="kick">Brand architecture</span><div class="xscroll" tabindex="0" role="region" aria-label="Brand architecture diagram, scrolls sideways on small screens"><img class="wide" src="/assets/img/story/brand-architecture.jpg" alt="VFI Group brand architecture: Springfit, Simmons Beautyrest, Serta and Organa" loading="lazy" width="1900" height="650"></div><p class="swipe-hint" aria-hidden="true">Swipe to see more →</p></div></section>
 </div>
 
 <!-- ================= PARTNERSHIPS ================= -->
 <div class="view" data-view="partnerships">
-  <section class="phead"><div class="bg" style="background-image:url(/assets/img/story/global-footprint.jpg);background-position:30% 50%"></div><div class="wrap"><span data-cms="partnerships.hero.kicker" class="kick">Global partnerships</span><h1 data-cms="partnerships.hero.heading" class="h-xl">Trusted by businesses.</h1><p data-cms="partnerships.hero.intro" class="sub">Our products are sold by some of the largest international retailers, and we supply more than 200 branches of the world’s renowned hotels.</p></div></section>
+  <section class="phead"><div class="bg map" style="background-image:url(/assets/img/story/global-footprint.jpg);background-position:30% 50%"></div><div class="wrap"><span data-cms="partnerships.hero.kicker" class="kick">Global partnerships</span><h1 data-cms="partnerships.hero.heading" class="h-xl">Trusted by businesses.</h1><p data-cms="partnerships.hero.intro" class="sub">Our products are sold by some of the largest international retailers, and we supply more than 200 branches of the world’s renowned hotels.</p></div></section>
   <section class="pad light"><div class="wrap"><div data-routes></div>
     <h2 data-cms="partnerships.retail.heading" class="h-m" style="margin-top:5rem">Retail partners</h2><div class="logos" data-retail></div>
     <h2 data-cms="partnerships.hotels.heading" class="h-m" style="margin-top:5rem">Hospitality</h2><p data-cms="partnerships.hotels.intro" class="sub" style="margin-top:.8rem">Mattresses for properties including</p><div class="names" data-hotels></div>
@@ -283,7 +283,7 @@
 
 <!-- ================= SUSTAINABILITY ================= -->
 <div class="view" data-view="sustainability">
-  <section class="phead"><div class="bg" style="background-image:url(/assets/img/story/csr-banner.jpg)"></div><div class="wrap"><span data-cms="sustainability.hero.kicker" class="kick">Corporate social responsibility</span><h1 data-cms="sustainability.hero.heading" class="h-xl">Responsibility, made in.</h1><p data-cms="sustainability.hero.intro" class="sub">Success entails more than financial accomplishment. It includes ethical business practice, environmental sustainability and active contributions to the well-being of our communities.</p></div></section>
+  <section class="phead"><div class="bg" style="background-image:url(/assets/img/story/craft-thread.jpg);background-position:50% 50%"></div><div class="wrap"><span data-cms="sustainability.hero.kicker" class="kick">Corporate social responsibility</span><h1 data-cms="sustainability.hero.heading" class="h-xl">Responsibility, made in.</h1><p data-cms="sustainability.hero.intro" class="sub">Success entails more than financial accomplishment. It includes ethical business practice, environmental sustainability and active contributions to the well-being of our communities.</p></div></section>
   <section class="pad light"><div class="wrap"><div class="scale-head" style="margin-bottom:3rem"><h2 data-cms="sustainability.focus.heading" class="h-l">Focus areas of our CSR programme.</h2><p data-cms="sustainability.focus.intro" class="sub">We integrate social and environmental concerns into our operations, to meet legal requirements and go beyond them.</p></div><div class="ppl" id="sus" style="margin-top:0"></div><div style="margin-top:3rem"><a data-cms="sustainability.focus.link" class="chev" href="/code-of-conduct" data-go="code-of-conduct">Read our code of conduct</a></div></div></section>
 </div>
 
@@ -321,7 +321,7 @@
 </div>
 
 <div class="view" data-view="code-of-conduct">
-  <section class="phead"><div class="bg" style="background-image:url(/assets/img/story/csr-banner.jpg)"></div><div class="wrap"><span data-cms="conduct.hero.kicker" class="kick">Our ethics</span><h1 data-cms="conduct.hero.heading" class="h-xl">Code of conduct.</h1><p data-cms="conduct.hero.intro" class="sub">Our beliefs, ethics and responsibility to our employees, customers, associates, community and environment, and our commitment to integrity, responsibility, unity and quality.</p></div></section>
+  <section class="phead"><div class="bg" style="background-image:url(/assets/img/story/craft-hand.jpg);background-position:40% 50%"></div><div class="wrap"><span data-cms="conduct.hero.kicker" class="kick">Our ethics</span><h1 data-cms="conduct.hero.heading" class="h-xl">Code of conduct.</h1><p data-cms="conduct.hero.intro" class="sub">Our beliefs, ethics and responsibility to our employees, customers, associates, community and environment, and our commitment to integrity, responsibility, unity and quality.</p></div></section>
   <section class="pad light"><div class="wrap"><div id="conduct"></div><p style="margin-top:3rem;color:var(--ink-2);max-width:68ch">Through this code we encourage our employees, customers and associates to follow these guidelines and to raise concerns if they come across a violation. Raise a concern in confidence through the <a class="chev" href="/contact" data-go="contact">contact page</a>.</p></div></section>
 </div>
 
