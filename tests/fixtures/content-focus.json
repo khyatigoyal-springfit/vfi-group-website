@@ -1,0 +1,89 @@
+{
+  "settings": {
+    "siteName": "Test Co",
+    "website": "https://example.com",
+    "phone": "+91 11111 11111",
+    "tagline": "Sleep better."
+  },
+  "hero": [
+    {
+      "heading": "Welcome",
+      "sub": "Hello there",
+      "image": "/assets/img/factory.jpg",
+      "cta": {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      "tier": "a",
+      "imagePos": "",
+      "imagePosMobile": ""
+    },
+    {
+      "heading": "Second slide",
+      "sub": "",
+      "image": "/assets/img/coil.jpg",
+      "cta": {
+        "label": "Mail us",
+        "href": "mailto:hi@example.com"
+      },
+      "tier": "b",
+      "imagePos": "",
+      "imagePosMobile": ""
+    }
+  ],
+  "brands": [
+    {
+      "name": "Alpha",
+      "logo": "/assets/img/brands/serta.png",
+      "url": "https://alpha.example.com",
+      "description": "First brand",
+      "tags": [
+        "one",
+        "two"
+      ],
+      "photo": "",
+      "photoPos": "",
+      "photoPosMobile": ""
+    },
+    {
+      "name": "Beta",
+      "logo": "",
+      "url": "",
+      "description": "Second brand",
+      "tags": [],
+      "photo": "",
+      "photoPos": "",
+      "photoPosMobile": ""
+    }
+  ],
+  "scale": {
+    "figures": [
+      {
+        "value": 40,
+        "label": "Years"
+      },
+      {
+        "value": 12000,
+        "label": "Units"
+      }
+    ]
+  },
+  "texts": {
+    "home.title": "Home title",
+    "about.intro": "About intro"
+  },
+  "banners": {
+    "aboutHero": {
+      "image": "/assets/img/about.jpg",
+      "imagePos": "50% 40%",
+      "imagePosMobile": "",
+      "alt": ""
+    },
+    "homeCta": {
+      "image": "/assets/img/cta.jpg",
+      "imagePos": "",
+      "imagePosMobile": "",
+      "alt": "Factory"
+    }
+  }
+}

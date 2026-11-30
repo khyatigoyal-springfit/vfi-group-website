@@ -590,6 +590,22 @@
        "required": true
       },
       {
+       "key": "imagePos",
+       "label": "Background photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Background photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
        "key": "imageNote",
        "label": "Photo note",
        "type": "text",
@@ -697,6 +713,506 @@
         "Go to Contact page"
        ],
        "required": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "banners",
+   "label": "Page banners & images",
+   "description": "The large photos at the top of each page and in a few other places. Change the picture and choose which part of it stays in view on computers and on phones.",
+   "fields": [
+    {
+     "key": "aboutHero",
+     "label": "About page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the About page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "manufacturingHero",
+     "label": "Manufacturing page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the Manufacturing page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "productsHero",
+     "label": "Products page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the Products and solutions page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "partnershipsHero",
+     "label": "Global partnerships page — top banner",
+     "type": "object",
+     "help": "Map-style photo behind the heading on the Global partnerships page. On phones the default map is shown as a short strip; choose a phone position to show a normal photo crop instead.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "sustainabilityHero",
+     "label": "Sustainability (CSR) page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the Sustainability page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "careersHero",
+     "label": "Careers page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the Careers page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "conductHero",
+     "label": "Code of conduct page — top banner",
+     "type": "object",
+     "help": "Large photo behind the heading on the Code of conduct page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "contactHero",
+     "label": "Contact page — top banner (optional)",
+     "type": "object",
+     "help": "Optional photo behind the heading on the Contact page. Leave empty to keep the plain dark banner.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP."
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "homeStory",
+     "label": "Home — \"We are the true bedmakers\" photo",
+     "type": "object",
+     "help": "Photo beside the \"We are the true bedmakers\" story on the home page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "homeCta",
+     "label": "Home — closing \"Let’s build something meaningful\" banner",
+     "type": "object",
+     "help": "Full-width photo behind the closing call to action at the bottom of the home page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "aboutMission",
+     "label": "About — \"Responsible, sustainable production\" photo",
+     "type": "object",
+     "help": "Photo beside the Mission and vision text on the About page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "foamImage",
+     "label": "Manufacturing — foam photo",
+     "type": "object",
+     "help": "Photo next to the foam capabilities list on the Manufacturing page.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "brandArchitecture",
+     "label": "Brands — brand architecture diagram",
+     "type": "object",
+     "help": "Wide diagram at the bottom of the Brands page. On phones it scrolls sideways, so the position only matters if you replace it with a different shape.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
+       "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
       }
      ]
     }
@@ -902,6 +1418,22 @@
        "help": "Photo for the Brands page section. Leave empty to skip the section."
       },
       {
+       "key": "imagePos",
+       "label": "Brand photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Brand photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
        "key": "imageShape",
        "label": "Photo shape",
        "type": "select",
@@ -970,6 +1502,22 @@
        "type": "image",
        "help": "Photo about 4:3, at least 800 px across.",
        "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Card photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Card photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
       }
      ]
     }
@@ -1016,6 +1564,22 @@
        "type": "image",
        "help": "Square-ish photo, at least 960 px across.",
        "required": true
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
       }
      ]
     },

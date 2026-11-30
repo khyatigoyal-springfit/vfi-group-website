@@ -180,6 +180,8 @@
     "heading": "The science of comfort. The art of manufacturing.",
     "text": "Advanced manufacturing, material innovation and more than thirty years of expertise, building comfort for businesses around the world.",
     "image": "/assets/img/factory.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageNote": "Representative facility image",
     "imageFocus": "Default",
     "tabLabel": "Manufacturing",
@@ -193,6 +195,8 @@
     "heading": "One group. Eight brands.",
     "text": "Springfit, Simmons Beautyrest, Serta, Organa, Durfi, Amore, Millo Luxe and NOSag, made and marketed by VFI Group.",
     "image": "/assets/img/story/beautyrest-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageNote": "",
     "imageFocus": "Soft left crop",
     "tabLabel": "Portfolio",
@@ -206,6 +210,8 @@
     "heading": "From India to the world.",
     "text": "Twelve export markets, served through our branches in Dubai and the USA.",
     "image": "/assets/img/story/craft-machine.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageNote": "",
     "imageFocus": "Default",
     "tabLabel": "Global",
@@ -215,6 +221,86 @@
     "secondaryLink": "Open enquiry form (International)"
    }
   ]
+ },
+ "banners": {
+  "aboutHero": {
+   "image": "/assets/img/story/craft-thread.jpg",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "manufacturingHero": {
+   "image": "/assets/img/story/craft-machine.jpg",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "productsHero": {
+   "image": "/assets/img/story/springfit-life.jpg",
+   "imagePos": "30% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "partnershipsHero": {
+   "image": "/assets/img/story/global-footprint.jpg",
+   "imagePos": "30% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "sustainabilityHero": {
+   "image": "/assets/img/story/craft-thread.jpg",
+   "imagePos": "50% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "careersHero": {
+   "image": "/assets/img/story/craft-hand.jpg",
+   "imagePos": "62% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "conductHero": {
+   "image": "/assets/img/story/craft-hand.jpg",
+   "imagePos": "40% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "contactHero": {
+   "image": "",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "homeStory": {
+   "image": "/assets/img/story/craft-hand.jpg",
+   "imagePos": "62% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "homeCta": {
+   "image": "/assets/img/story/craft-machine.jpg",
+   "imagePos": "40% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "aboutMission": {
+   "image": "/assets/img/story/craft-machine.jpg",
+   "imagePos": "35% 50%",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "foamImage": {
+   "image": "/assets/img/tech/aerosleep.jpg",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": "AeroSleep breathable foam technology"
+  },
+  "brandArchitecture": {
+   "image": "/assets/img/story/brand-architecture.jpg",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": "VFI Group brand architecture: Springfit, Simmons Beautyrest, Serta and Organa"
+  }
  },
  "scale": {
   "figures": [
@@ -396,6 +482,8 @@
     "logo": "/assets/img/brands/springfit.png",
     "url": "https://www.springfit.com/",
     "image": "/assets/img/story/springfit-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "A world of premium mattresses and sleep solutions, crafted with precision and care from superior materials, with stunning aesthetics and unmatched craftsmanship. Comfort guaranteed, every night.",
     "collections": [
@@ -418,6 +506,8 @@
     "logo": "/assets/img/brands/beautyrest.png",
     "url": "https://www.simmonsbeautyrest.in/",
     "image": "/assets/img/story/beautyrest-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "Quintessential proficiency and technology-driven products for ideal sleep since 1870. Every Simmons Beautyrest mattress is fashioned for one goal: ultimate luxurious, comfortable sleep.",
     "collections": [
@@ -435,6 +525,8 @@
     "logo": "/assets/img/brands/serta.png",
     "url": "https://www.sertaindia.com/",
     "image": "/assets/img/story/serta-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "More than 90 years of helping people get the sleep they need, whether they sleep on their back, stomach or side, online or in store.",
     "collections": [
@@ -454,6 +546,8 @@
     "logo": "/assets/img/brands/organa-black.png",
     "url": "https://organamattress.in/",
     "image": "/assets/img/story/organa-range.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "An international brand of 100% organic latex mattresses and bedding, founded on quality, innovation and sustainability, for consumers in the USA, Canada, France, Italy, India and Thailand.",
     "collections": [
@@ -470,6 +564,8 @@
     "logo": "/assets/img/brands/durfi.png",
     "url": "https://www.durfi.com/",
     "image": "",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "A mattress brand in the VFI Group portfolio.",
     "collections": []
@@ -482,6 +578,8 @@
     "logo": "/assets/img/brands/amore.png",
     "url": "https://www.amoremattress.com/",
     "image": "",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Wide",
     "description": "A mattress brand in the VFI Group portfolio.",
     "collections": []
@@ -494,6 +592,8 @@
     "logo": "/assets/img/brands/milloluxe.png",
     "url": "https://milloluxe.it/",
     "image": "/assets/img/story/millo-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Square",
     "description": "Italian comfort with a touch of elegance and luxury. Sofas, recliners and loungescapes crafted by master artisans, with retailers and showrooms in more than 40 cities, including a showroom in Dubai Design District.",
     "collections": [
@@ -517,6 +617,8 @@
     "logo": "/assets/img/brands/nosag.png",
     "url": "https://www.springfit.com/pages/nosag-foam",
     "image": "/assets/img/story/nosag-life.jpg",
+    "imagePos": "",
+    "imagePosMobile": "",
     "imageShape": "Square",
     "description": "Springfit NOSag foam technology, engineered for resilient comfort, reliable support and long-lasting performance in sofas, chairs and furniture. A dedicated foam platform for furniture makers and seating brands.",
     "collections": [
@@ -534,37 +636,49 @@
     "title": "Foaming",
     "group": "Materials",
     "description": "Foam, memory foam and latex in virtually any density and elasticity, from India’s largest foam factory.",
-    "image": "/assets/img/caps/foam.jpg"
+    "image": "/assets/img/caps/foam.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "title": "Bonnell springs",
     "group": "Spring systems",
     "description": "In-house Bonnell springs made from carbon manganese alloys.",
-    "image": "/assets/img/caps/bonnell.jpg"
+    "image": "/assets/img/caps/bonnell.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "title": "Pocket springs",
     "group": "Spring systems",
     "description": "In-house pocket springs with zoning options, made from carbon manganese alloys.",
-    "image": "/assets/img/caps/pocket.jpg"
+    "image": "/assets/img/caps/pocket.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "title": "State-of-the-art machinery",
     "group": "Production",
     "description": "We use and procure the best technological infrastructure and equipment.",
-    "image": "/assets/img/caps/factory-floor.jpg"
+    "image": "/assets/img/caps/factory-floor.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "title": "Lab testing",
     "group": "Quality",
     "description": "Stress, elasticity and rebound testing, internally and through third parties, on all materials and finished products.",
-    "image": "/assets/img/caps/lab.jpg"
+    "image": "/assets/img/caps/lab.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "title": "Mattresses",
     "group": "Production",
     "description": "Mattresses in almost any size or shape, even roll-packed for cost-effective shipping.",
-    "image": "/assets/img/caps/mattress.jpg"
+    "image": "/assets/img/caps/mattress.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    }
   ]
  },
@@ -574,37 +688,49 @@
     "label": "CMAS",
     "title": "Carbon manganese alloy springs",
     "description": "Advanced carbon manganese coils are stress-relieved and strengthened for a comfortable sleeping experience. Independent suspension coil units are heat-treated under controlled conditions for better resistance and durability.",
-    "image": "/assets/img/tech/cmas.jpg"
+    "image": "/assets/img/tech/cmas.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "label": "CertiPUR-US",
     "title": "Certified foams",
     "description": "CertiPUR-US approved foams are low-emission for indoor air quality, and made without ozone depleters, PBDEs, mercury, lead and heavy metals, formaldehyde or prohibited phthalates. VFI was awarded CertiPUR-US certification in 2021.",
-    "image": "/assets/img/tech/certipur.jpg"
+    "image": "/assets/img/tech/certipur.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "label": "CertiGuard",
     "title": "Germ-free technology",
     "description": "Dust-mite allergens are the most common in Indian households and can cause restless sleep. CertiGuard brings cleanliness and protection into the mattress, for healthier rest and better sleep hygiene.",
-    "image": "/assets/img/tech/certiguard.jpg"
+    "image": "/assets/img/tech/certiguard.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "label": "AeroSleep",
     "title": "Breathable foams",
     "description": "An exclusive open-cell, sustainable system with temperature-regulating properties that gives the best ventilation and comfort in its league, introduced with Springfit mattresses.",
-    "image": "/assets/img/tech/aerosleep.jpg"
+    "image": "/assets/img/tech/aerosleep.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "label": "MCTS",
     "title": "Mattress comprehensive testing systems",
     "description": "Mechanical force testing systems perform compression and tensile tests on foam, furniture and mattresses, including the ASTM D3574 indentation force deflection (IFD) test and ISO 2439, with complete performance testing to EN 1957 and EN 1725.",
-    "image": "/assets/img/tech/mcts.jpg"
+    "image": "/assets/img/tech/mcts.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    },
    {
     "label": "Smart technology",
     "title": "An AI-enabled future",
     "description": "Smart mattresses use sensors to understand how you sleep and help improve it: sleep tracking, adjustable firmness, temperature control, position control and app integration.",
-    "image": "/assets/img/tech/smart.jpg"
+    "image": "/assets/img/tech/smart.jpg",
+    "imagePos": "",
+    "imagePosMobile": ""
    }
   ],
   "badges": [

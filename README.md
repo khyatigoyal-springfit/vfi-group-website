@@ -160,7 +160,8 @@ Raw IP addresses are never stored, logged or returned. Only a salted HMAC (`IP_S
 
 ### Content rules and retention
 - Field types in the content schema: `text`, `textarea`, `url`, `image`, `email` (one plain address: no `? & , ; :` or spaces),
-  `tel` (digits, spaces, `+ ( ) -`, 6 to 24 characters), `number`, `select`, `stringList`, `object`, `list`.
+  `tel` (digits, spaces, `+ ( ) -`, 6 to 24 characters), `number`, `select`, `stringList`, `focus` (image focal point `"X% Y%"`, 0-100, or empty), `object`, `list`.
+- Content saved before a schema addition is filled with defaults on every read (`lib/content/fill.js`), so new sections/fields appear without a migration.
 - Images are either `/assets/...` (letters, digits, `. _ - /`) or an uploaded Blob image (`https://<store>.public.blob.vercel-storage.com/<path>`
   with no query string or fragment; with `BLOB_PUBLIC_HOST` set, only that host).
 - The keys `__proto__`, `constructor` and `prototype` are rejected anywhere in content ("Not allowed").

@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const { send, sendError, getQuery, header } = require('../lib/http');
 const { getStore } = require('../lib/store');
 const { authenticate, can } = require('../lib/auth/guard');
-const { loadDefaultContent } = require('../lib/content/defaults');
+const { loadDefaultContent, fillContent } = require('../lib/content/defaults');
 
 const PUBLISHED_CC = 'public, s-maxage=60, stale-while-revalidate=30';
 const DEFAULTS_CC = 'public, s-maxage=30, stale-while-revalidate=60';
@@ -47,7 +47,7 @@ async function draftContent(req, res) {
   try {
     const st = await getStore().getContentState();
     if (!st) return sendError(res, 503, 'unavailable', 'The data store is unavailable. Please try again shortly.');
-    return sendContent(req, res, st.draft, 'no-store', 'draft');
+    return sendContent(req, res, fillContent(st.draft), 'no-store', 'draft');
   } catch (e) {
     return sendError(res, 503, 'unavailable', 'The data store is unavailable. Please try again shortly.');
   }
@@ -64,12 +64,12 @@ module.exports = async function handler(req, res) {
 
     try {
       const pub = await getStore().getPublished();
-      if (pub && pub.data) return sendContent(req, res, pub.data, PUBLISHED_CC, 'published', { 'X-Content-Revision': String(pub.revision) });
+      if (pub && pub.data) return sendContent(req, res, fillContent(pub.data), PUBLISHED_CC, 'published', { 'X-Content-Revision': String(pub.revision) });
     } catch (e) {
       console.error('Content store failure, serving bundled defaults:', (e && e.code) || (e && e.name));
     }
     // Fail closed to the bundled defaults: the public site must never be blank.
-    return sendContent(req, res, loadDefaultContent(), DEFAULTS_CC, 'defaults');
+    return sendContent(req, res, fillContent(loadDefaultContent()), DEFAULTS_CC, 'defaults');
   } catch (e) {
     console.error('Content handler error:', e && e.name);
     if (!res.headersSent) return send(res, 500, { ok: false, error: 'Something went wrong.', code: 'server_error' });

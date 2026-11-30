@@ -65,6 +65,11 @@
         if (f.type === 'image') return imageError(s);
         return '';
       }
+      case 'focus': {
+        if (missing || v === '') return '';
+        if (typeof v !== 'string') return 'Must be text';
+        return /^(100|[1-9]?\d)% (100|[1-9]?\d)%$/.test(v) ? '' : 'Use a position like 30% 70% (0 to 100)';
+      }
       case 'email': case 'tel': {
         if (missing) return req ? REQ : '';
         if (typeof v !== 'string') return 'Must be text';
@@ -178,7 +183,7 @@
   /* ---------- value helpers ---------- */
   function newValue(f) {
     switch (f.type) {
-      case 'text': case 'textarea': case 'url': case 'image': case 'email': case 'tel': return '';
+      case 'text': case 'textarea': case 'url': case 'image': case 'email': case 'tel': case 'focus': return '';
       case 'stringList': case 'list': return [];
       case 'object': return newObject(f.fields || []);
       case 'select': return f.required && f.options && f.options.length ? optVal(f.options[0]) : undefined;
@@ -271,7 +276,7 @@
     return api;
   }
 
-  function renderScalar(f, obj, path, ctx) {
+  function renderScalar(f, obj, path, ctx, siblings) {
     var t = f.type, max = maxOf(f);
     var shell = fieldShell(f, path, ctx, { counter: (t === 'text' || t === 'textarea' || t === 'url' || t === 'email' || t === 'tel') && typeof f.max === 'number' });
     var input;
@@ -300,7 +305,7 @@
       input = h('input', { id: shell.id, type: 'number', step: 'any', inputmode: 'decimal' });
       input.value = typeof cur === 'number' ? String(cur) : '';
     } else if (t === 'image') {
-      return renderImage(f, obj, path, ctx, shell, validateNow, commit);
+      return renderImage(f, obj, path, ctx, shell, validateNow, commit, siblings);
     } else {
       input = h('input', { id: shell.id, type: t === 'email' ? 'email' : t === 'tel' ? 'tel' : 'text', autocomplete: t === 'email' ? 'email' : t === 'tel' ? 'tel' : 'off' });
       if (t === 'url') { input.setAttribute('inputmode', 'url'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('autocorrect', 'off'); input.setAttribute('spellcheck', 'false'); }
@@ -331,8 +336,29 @@
     return shell.node;
   }
 
-  function renderImage(f, obj, path, ctx, shell, validateNow, commit) {
+  /** Find the focus siblings of image field f and wire them to the Position panel. */
+  function focusBinding(f, obj, path, ctx, siblings) {
+    var out = null, parent = path.replace(/\.?[^.\[]+$/, '');
+    (siblings || []).forEach(function (sf) {
+      if (!sf || sf.type !== 'focus' || sf.image !== f.key || !sf.key) return;
+      var dev = sf.device === 'mobile' ? 'mobile' : sf.device === 'desktop' ? 'desktop' : null;
+      if (!dev) return;
+      out = out || {};
+      if (out[dev]) return;
+      var fp = join(parent, sf.key);
+      out[dev] = {
+        key: sf.key, path: fp,
+        get: function () { var v = obj[sf.key]; return typeof v === 'string' ? v : ''; },
+        set: function (v) { obj[sf.key] = v; ctx.changed(fp, sf); setError(ctx, fp, scalarMsg(sf, v)); }
+      };
+    });
+    return out && out.desktop ? out : null;
+  }
+
+  function renderImage(f, obj, path, ctx, shell, validateNow, commit, siblings) {
+    var focus = focusBinding(f, obj, path, ctx, siblings);
     var ctl = VFI.imageControl({
+      focus: focus,
       id: shell.id,
       field: f,
       get: function () { var v = obj[f.key]; return typeof v === 'string' ? v : ''; },
@@ -342,6 +368,12 @@
     shell.finish(ctl.node);
     ctx.reg[path] = { focusEl: ctl.focusEl, node: shell.node, setError: function (m) { shell.show(ctl.focusEl, m); } };
     if (ctx.errors[path]) shell.show(ctl.focusEl, ctx.errors[path]);
+    if (focus) ['desktop', 'mobile'].forEach(function (d) {
+      if (!focus[d]) return;
+      var fp = focus[d].path;
+      ctx.reg[fp] = { focusEl: ctl.node.querySelector('.pos-dot') || ctl.focusEl, node: shell.node, setError: function (m) { ctl.setFocusError(d, m); } };
+      if (ctx.errors[fp]) ctl.setFocusError(d, ctx.errors[fp]);
+    });
     return shell.node;
   }
 
@@ -383,24 +415,25 @@
           var copy = {};
           Object.keys(x.f).forEach(function (k) { copy[k] = x.f[k]; });
           copy.label = x.label;
-          body.appendChild(renderAny(copy, obj, path, ctx, x.f));
+          var el = renderAny(copy, obj, path, ctx, x.f, fields); if (el) body.appendChild(el);
         });
         det.appendChild(body);
         container.appendChild(det);
       });
       return;
     }
-    fields.forEach(function (f) { container.appendChild(renderAny(f, obj, path, ctx)); });
+    fields.forEach(function (f) { var el = renderAny(f, obj, path, ctx, null, fields); if (el) container.appendChild(el); });
   }
 
-  function renderAny(f, obj, parentPath, ctx, origField) {
+  function renderAny(f, obj, parentPath, ctx, origField, siblings) {
     var path = join(parentPath, f.key);
+    if (f.type === 'focus') return null; // rendered inside the image field's Position panel
     var fl = origField || f;
     switch (f.type) {
       case 'object': return renderObject(f, obj, path, ctx);
       case 'list': return renderList(f, obj, path, ctx);
       case 'stringList': return renderStringList(f, obj, path, ctx);
-      default: return renderScalar(f, obj, path, ctx);
+      default: return renderScalar(f, obj, path, ctx, siblings);
     }
   }
 

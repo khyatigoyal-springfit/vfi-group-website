@@ -130,7 +130,8 @@ Top-level keys (each a section in the editor):
 
 Schema format (`content-schema.json`): `{ "sections": [ { "key", "label", "description", "fields": [Field] } ] }`,
 Field = `{ "key", "label", "type", "help"?, "required"?, "max"?, "options"?, "fields"? (for list/object) }`,
-`type` ∈ `text | textarea | url | email | tel | number | image | select | stringList | object | list`.
+`type` ∈ `text | textarea | url | email | tel | number | image | select | stringList | focus | object | list`; extra schema props `default` (value used when a list item lacks the field), and for `focus`: `image` (sibling image key) and `device` (`desktop`|`mobile`) — informational, ignored by validation.
+`focus` = image focal point, optional: `""` (not set) or `"X% Y%"` with integers 0–100 (`^(100|[1-9]?\d)% (100|[1-9]?\d)%$`, error "Use a position like 50% 50%"). See `docs/CMS-IMAGES.md`.
 `email` = one plain address (`isEmail`, and none of `? & , ; :` quotes, `<` `>` `/` or spaces); `tel` = `^[+0-9 ()-]{6,24}$`.
 In the schema, `settings.contact.{office,sales,careers}.email` are `email` and `.phone` are `tel`.
 `list` = ordered array of objects with `fields`; editor supports add, remove, reorder, duplicate.
@@ -142,6 +143,15 @@ or an uploaded image: `https://` + the store's host (env `BLOB_PUBLIC_HOST` when
 `*.public.blob.vercel-storage.com`) + a path matching `^/[A-Za-z0-9._~%/-]+$` with no query or fragment; unknown keys rejected;
 the keys `__proto__`, `constructor`, `prototype` are rejected anywhere ("Not allowed"); required fields present. Returns
 field-path errors (`brands[3].url`) in a prototype-less object.
+
+Backward compatibility, `fillDefaults(content, schema, defaults)` (`lib/content/fill.js`, wrapper `fillContent` in `lib/content/defaults.js`
+using the cached schema and bundled `default.json`): pure and idempotent, never overwrites an existing value, keeps unknown keys (validation
+reports them). Missing sections / object keys are copied from the defaults; fields missing inside list items get the schema `default`, else
+`""` (text-like, select, focus), `0` (number) or `[]` (stringList, list). It runs on every read so content stored before a schema addition
+(e.g. `banners`, focus fields) still validates and renders: `GET /api/admin/content` (draft), `GET /api/content` and `?draft=1` (ETag is computed
+on the filled output, also for the bundled-defaults fallback), `GET /api/admin/revision`, publish and rollback (the store receives `fill`,
+validates the FILLED draft/revision and stores the filled version), and the content seed. `changed_sections` / `hasUnpublished` / the
+"nothing to publish" check compare filled versions on both sides, so a newly added section never counts as a change by itself.
 
 ## 6. HTTP API (additions)
 

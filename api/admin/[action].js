@@ -10,7 +10,7 @@ const { toCsv } = require('../../lib/csv');
 const { STATUSES, UUID_RE, LIMITS, clean, isEmail } = require('../../lib/validate');
 const { getStore } = require('../../lib/store');
 const { validate, isBlobUrl } = require('../../lib/content/validate');
-const { loadSchema } = require('../../lib/content/defaults');
+const { loadSchema, fillContent } = require('../../lib/content/defaults');
 const { changedSections, findUsages, collectStrings } = require('../../lib/content/diff');
 const media = require('../../lib/media');
 
@@ -73,8 +73,10 @@ function filters(req, res) {
 async function contentSummary(store) {
   const st = await store.getContentState();
   if (!st) return null;
-  const changed = changedSections(st.draft, st.published);
-  return { st, changed };
+  // Both sides are filled first, so a section added to the schema after the content was stored never shows up as "changed".
+  const draft = fillContent(st.draft);
+  const changed = changedSections(draft, fillContent(st.published));
+  return { st: { ...st, draft }, changed };
 }
 
 // ------------------------------------------------------------------ session & account
@@ -277,6 +279,7 @@ async function publish(ctx) {
     // The store re-validates the locked draft (check), compares base_updated_at, and refuses an unchanged draft, all under one lock.
     rev = await store.publish({
       user_id: user.id, note, base_updated_at: base ? base.toISOString() : undefined,
+      fill: fillContent,
       check: (draft) => { const v = validate(draft, loadSchema()); return v.ok ? null : v.errors; },
     });
   } catch (e) {
@@ -307,12 +310,13 @@ async function revision(ctx) {
   const raw = one(getQuery(req).id);
   const id = Number(raw);
   if (!Number.isInteger(id) || id < 1) return invalid(res, { id: 'Invalid revision id' });
-  const [rev, pub] = await Promise.all([store.getRevision(id), store.getPublished()]);
-  if (!rev) return sendError(res, 404, 'not_found', 'Revision not found.');
+  const [rev0, pub] = await Promise.all([store.getRevision(id), store.getPublished()]);
+  if (!rev0) return sendError(res, 404, 'not_found', 'Revision not found.');
+  const rev = { ...rev0, data: fillContent(rev0.data) };
   return send(res, 200, {
     ok: true,
     revision: { id: rev.id, note: rev.note, published_by: rev.published_by_name, published_by_id: rev.published_by_id, published_at: rev.published_at, is_current: pub ? pub.revision === rev.id : false, data: rev.data },
-    changed_sections: pub ? changedSections(rev.data, pub.data) : [],
+    changed_sections: pub ? changedSections(rev.data, fillContent(pub.data)) : [],
   });
 }
 
@@ -330,7 +334,7 @@ async function rollback(ctx) {
     return sendError(res, 409, 'missing_media', 'This revision uses images that are no longer in the media library, so it cannot be restored.', { missing: missing.slice(0, 50), missing_count: missing.length });
   }
   try {
-    const r = await store.rollback({ id, user_id: user.id });
+    const r = await store.rollback({ id, user_id: user.id, fill: fillContent });
     await audit(ctx, 'content_rollback', `#${id}`, { from: id, new_revision: r.revision.id });
     await maybePrune(store);
     return send(res, 200, { ok: true, revision: r.revision, published_revision: r.revision.id, draft_updated_at: r.draft_updated_at });
