@@ -45,6 +45,51 @@
 
   VFI.h = h; VFI.$ = $; VFI.clear = clear; VFI.btn = btn; VFI.nextId = nextId;
 
+  /* ---------- device helpers ---------- */
+  function mq(q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } }
+  /** True on phones and tablets (finger is the main pointer). */
+  VFI.isTouch = function () { return mq('(pointer: coarse)'); };
+  /** True when the layout is the narrow phone layout. */
+  VFI.isPhone = function () { return mq('(max-width: 720px), (pointer: coarse) and (max-height: 500px)'); };
+  /** A password input with a Show/Hide button next to it. Returns the wrapper element. */
+  VFI.pwToggle = function (input) {
+    var t = h('button', { type: 'button', class: 'pw-toggle', 'aria-pressed': 'false', 'aria-label': 'Show password', text: 'Show' });
+    t.addEventListener('click', function () {
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      t.textContent = show ? 'Hide' : 'Show';
+      t.setAttribute('aria-pressed', show ? 'true' : 'false');
+      t.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+    return h('div', { class: 'pw-wrap' }, [input, t]);
+  };
+  /** Grow a textarea with its content (phones only; desktop keeps the fixed size). */
+  var growIO = null, growFit = typeof WeakMap === 'function' ? new WeakMap() : null;
+  VFI.autogrow = function (ta) {
+    function fit() {
+      if (!VFI.isPhone() || !ta.offsetParent) return;
+      var max = Math.round(window.innerHeight * 0.6);
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(ta.scrollHeight + 2, max) + 'px';
+      ta.style.overflowY = ta.scrollHeight + 2 > max ? 'auto' : 'hidden';
+    }
+    ta.addEventListener('input', fit);
+    ta.addEventListener('focus', fit);
+    if (growFit && 'IntersectionObserver' in window) {
+      // one shared observer: fits a box when it first becomes visible (collapsed cards, dialogs, sheets)
+      if (!growIO) growIO = new IntersectionObserver(function (en) {
+        en.forEach(function (x) {
+          if (!x.target.isConnected) { growIO.unobserve(x.target); return; }
+          if (x.isIntersecting) { var f = growFit.get(x.target); if (f) f(); }
+        });
+      });
+      growFit.set(ta, fit);
+      growIO.observe(ta);
+    }
+    setTimeout(fit, 0);
+    return ta;
+  };
+
   /* ---------- formatting ---------- */
   VFI.fmtDate = function (iso, opts) {
     var d = new Date(iso);
@@ -171,9 +216,49 @@
     return err.error || fallback || 'Something went wrong. Please try again.';
   };
 
+  /* ---------- iOS-safe scroll lock + keyboard-aware viewport ---------- */
+  var lockY = 0, locked = false;
+  function setScrollLock(on) {
+    if (on === locked) return;
+    var html = document.documentElement, body = document.body;
+    if (on) {
+      lockY = window.pageYOffset || html.scrollTop || 0;
+      body.style.top = -lockY + 'px';
+      html.classList.add('lock');
+      body.classList.add('lock');
+    } else {
+      html.classList.remove('lock');
+      body.classList.remove('lock');
+      body.style.top = '';
+      window.scrollTo(0, lockY);
+    }
+    locked = on;
+  }
+  // When the on-screen keyboard is open (visualViewport shrinks), sheets resize to the visible area.
+  (function () {
+    var vv = window.visualViewport, root = document.documentElement;
+    if (!vv) return;
+    function upd() {
+      var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      if (kb > 80 && vv.scale <= 1.05) {
+        root.classList.add('kb-open');
+        root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+        root.style.setProperty('--vvt', Math.round(vv.offsetTop) + 'px');
+        root.style.setProperty('--kb', Math.round(kb) + 'px');
+      } else if (root.classList.contains('kb-open')) {
+        root.classList.remove('kb-open');
+        ['--vvh', '--vvt', '--kb'].forEach(function (p) { root.style.removeProperty(p); });
+      }
+    }
+    vv.addEventListener('resize', upd);
+    vv.addEventListener('scroll', upd);
+  })();
+
   /* ---------- dialogs ---------- */
   var dialogs = [];
   var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  var TEXT_TYPES = /^(text|email|search|password|url|tel|number|)$/;
+  function isTextEntry(n) { return !!n && ((n.tagName === 'TEXTAREA') || (n.tagName === 'INPUT' && TEXT_TYPES.test(n.getAttribute('type') || ''))); }
   function visible(n) { return n.offsetParent !== null || n === document.activeElement; }
 
   /**
@@ -221,8 +306,8 @@
     });
     var dlg = h('div', { class: 'dlg dlg-' + (opts.size || 'md'), role: opts.role || 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabIndex: -1 }, [
       h('div', { class: 'dlg-head' }, [
-        h('h2', { id: titleId, text: opts.title }),
-        opts.dismissable === false ? null : h('button', { type: 'button', class: 'dlg-x', 'aria-label': 'Close', text: '×', on: { click: function () { if (!busy) close(); } } })
+        h('h2', { id: titleId, tabIndex: -1, text: opts.title }),
+        opts.dismissable === false ? null : h('button', { type: 'button', class: 'dlg-x', 'aria-label': 'Close', on: { click: function () { if (!busy) close(); } } }, [h('span', { class: 'x-ico', 'aria-hidden': 'true', text: '×' }), h('span', { class: 'x-lbl', 'aria-hidden': 'true', text: 'Close' })])
       ]),
       bodyEl,
       (opts.actions && opts.actions.length) ? footer : null
@@ -252,13 +337,16 @@
     updateInert();
     var target = typeof opts.focus === 'function' ? opts.focus(ctrl) : opts.focus;
     if (!target) target = dlg.querySelector('[data-autofocus]') || dlg.querySelector('input:not([type=hidden]),select,textarea') || footer.querySelector('.btn-primary,.btn-danger') || dlg.querySelector('.dlg-x');
-    (target || dlg).focus();
+    // On touch devices a focused text box pops the keyboard straight away and hides the form: focus the heading instead.
+    if (target && VFI.isTouch() && isTextEntry(target)) target = dlg.querySelector('h2');
+    (target || dlg).focus({ preventScroll: true });
+    var bd = dlg.querySelector('.dlg-body'); if (bd) bd.scrollTop = 0;
     return ctrl;
   };
   function updateInert() {
     var app = $('app');
     if (dialogs.length || VFI.drawerOpen) app.setAttribute('inert', ''); else app.removeAttribute('inert');
-    document.body.classList.toggle('lock', dialogs.length > 0 || !!VFI.drawerOpen);
+    setScrollLock(dialogs.length > 0 || !!VFI.drawerOpen || !!VFI.navOpen);
     dialogs.forEach(function (d, i) {
       var scr = d.el.parentNode;
       if (i < dialogs.length - 1) scr.setAttribute('inert', ''); else scr.removeAttribute('inert');
@@ -397,6 +485,7 @@
     var view = VFI.views[r];
     lastHash = location.hash;
     document.title = view.title + ' | VFI Group admin';
+    setTopTitle(view.title);
     setActiveNav(r);
     closeMenu();
     current = { route: r, ctrl: null };
@@ -431,15 +520,56 @@
       list.appendChild(h('li', null, h('a', { href: '#/' + n.route, text: n.label, dataset: { route: n.route } })));
     });
   }
-  function closeMenu() {
-    $('sidenav').classList.remove('open');
-    $('menuBtn').setAttribute('aria-expanded', 'false');
+  /* ---------- nav drawer (phones and tablets; on wide screens #sidenav is the normal sidebar) ---------- */
+  var navMQ = window.matchMedia ? window.matchMedia('(max-width: 900px), (pointer: coarse) and (max-height: 500px)') : null;
+  function navIsDrawer() { return !!(navMQ && navMQ.matches); }
+  function setNavInert(on) {
+    ['topBar', 'main'].forEach(function (id) { var n = $(id); if (!n) return; if (on) n.setAttribute('inert', ''); else n.removeAttribute('inert'); });
   }
-  $('menuBtn').addEventListener('click', function () {
-    var open = !$('sidenav').classList.contains('open');
-    $('sidenav').classList.toggle('open', open);
-    $('menuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  function openMenu() {
+    if (VFI.navOpen || !navIsDrawer() || $('sidenav').hidden) return;
+    VFI.navOpen = true;
+    $('sidenav').classList.add('open');
+    $('navScrim').hidden = false;
+    $('menuBtn').setAttribute('aria-expanded', 'true');
+    $('menuBtn').setAttribute('aria-label', 'Close menu');
+    setNavInert(true);
+    VFI.updateInert();
+    var cur = $('navList').querySelector('[aria-current="page"]') || $('navList').querySelector('a');
+    setTimeout(function () { if (cur) cur.focus({ preventScroll: true }); }, 30);
+  }
+  function closeMenu(noFocus) {
+    var was = !!VFI.navOpen;
+    VFI.navOpen = false;
+    $('sidenav').classList.remove('open');
+    $('navScrim').hidden = true;
+    $('menuBtn').setAttribute('aria-expanded', 'false');
+    $('menuBtn').setAttribute('aria-label', 'Open menu');
+    setNavInert(false);
+    if (was) { VFI.updateInert(); if (!noFocus && !$('menuBtn').hidden) $('menuBtn').focus({ preventScroll: true }); }
+  }
+  VFI.closeMenu = closeMenu;
+  $('menuBtn').addEventListener('click', function () { if (VFI.navOpen) closeMenu(); else openMenu(); });
+  $('navClose').addEventListener('click', function () { closeMenu(); });
+  $('navScrim').addEventListener('click', function () { closeMenu(); });
+  $('navList').addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(true); });
+  $('sidenav').addEventListener('keydown', function (e) {
+    if (!VFI.navOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call($('sidenav').querySelectorAll(FOCUSABLE), visible);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!$('sidenav').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+  if (navMQ) {
+    var onNavMQ = function () { if (!navIsDrawer() && VFI.navOpen) closeMenu(true); };
+    if (navMQ.addEventListener) navMQ.addEventListener('change', onNavMQ); else if (navMQ.addListener) navMQ.addListener(onNavMQ);
+  }
+  function setTopTitle(t) { var el = $('topTitle'); if (el) el.textContent = t || ''; }
+  VFI.setTopTitle = setTopTitle;
 
   function setScreen(name) {
     $('bootView').hidden = name !== 'boot';
@@ -448,6 +578,8 @@
     $('setupView').hidden = name !== 'setup';
     $('view').hidden = name !== 'app';
     var authed = name === 'app' || name === 'force';
+    $('app').classList.toggle('nav-on', name === 'app');
+    if (name !== 'app') setTopTitle('');
     if (name === 'setup') { $('topUser').hidden = true; $('sidenav').hidden = true; $('menuBtn').hidden = true; $('shell').classList.remove('has-nav'); closeMenu(); return; }
     $('topUser').hidden = !authed;
     var showNav = name === 'app';
@@ -456,14 +588,19 @@
     $('shell').classList.toggle('has-nav', showNav);
     if (!showNav) closeMenu();
     if (authed && VFI.user) {
-      $('userName').textContent = VFI.user.name || VFI.user.email;
-      $('userRole').textContent = VFI.user.role;
+      paintUser(VFI.user);
     }
+  }
+  function paintUser(u) {
+    $('userName').textContent = u.name || u.email;
+    $('userRole').textContent = u.role;
+    $('drawerName').textContent = u.name || u.email;
+    $('drawerRole').textContent = u.role;
+    $('drawerRole').className = 'role-chip r-' + u.role;
   }
   VFI.refreshUser = function (u) {
     VFI.user = u;
-    $('userName').textContent = u.name || u.email;
-    $('userRole').textContent = u.role;
+    paintUser(u);
   };
 
   function startApp() {
@@ -482,11 +619,13 @@
   function showLogin(msg) {
     setScreen('login');
     document.title = 'Sign in | VFI Group admin';
-    loginPw.value = '';
+    loginPw.value = ''; loginPw.type = 'password';
+    $('loginPwToggle').textContent = 'Show'; $('loginPwToggle').setAttribute('aria-pressed', 'false'); $('loginPwToggle').setAttribute('aria-label', 'Show password');
     loginBtn.disabled = false;
     loginBtn.textContent = 'Sign in';
     setLoginMsg(msg || '');
-    (loginEmail.value ? loginPw : loginEmail).focus();
+    // Touch devices: do not pop the keyboard (and hide the form) on arrival.
+    if (!VFI.isTouch()) (loginEmail.value ? loginPw : loginEmail).focus();
   }
   VFI.sessionExpired = function () {
     if (expiredHandling) return;
@@ -524,6 +663,7 @@
     return VFI.canLeave().then(function (ok) {
       if (!ok) return;
       var b = $('logoutBtn'); b.disabled = true;
+      closeMenu(true);
       var done = function () {
         b.disabled = false;
         VFI.closeAllDialogs();
@@ -539,6 +679,14 @@
     });
   };
   $('logoutBtn').addEventListener('click', function () { VFI.logout(); });
+  $('drawerLogout').addEventListener('click', function () { closeMenu(true); VFI.logout(); });
+  $('loginPwToggle').addEventListener('click', function () {
+    var show = loginPw.type === 'password', t = $('loginPwToggle');
+    loginPw.type = show ? 'text' : 'password';
+    t.textContent = show ? 'Hide' : 'Show';
+    t.setAttribute('aria-pressed', show ? 'true' : 'false');
+    t.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
 
   /* ---------- password form (forced change + My account) ---------- */
   function strength(pw) {
@@ -559,11 +707,17 @@
     var curErr = h('p', { class: 'ferr', hidden: true }), nwErr = h('p', { class: 'ferr', hidden: true }), cfErr = h('p', { class: 'ferr', hidden: true });
     var hint = h('p', { id: ids.hint, class: 'pw-hint muted', text: strength('').text });
     var submit = h('button', { type: 'submit', class: 'btn btn-primary', text: opts.submitLabel || 'Change password' });
+    [cur, nw, cf].forEach(function (i) { i.setAttribute('autocapitalize', 'off'); i.setAttribute('autocorrect', 'off'); i.setAttribute('spellcheck', 'false'); });
+    cur.setAttribute('enterkeyhint', 'next'); nw.setAttribute('enterkeyhint', 'next'); cf.setAttribute('enterkeyhint', 'go');
+    // Hidden username so iOS Keychain / password managers know which account the new password belongs to.
+    var uname = h('input', { type: 'text', name: 'username', autocomplete: 'username', readonly: true, tabIndex: -1, 'aria-hidden': 'true', class: 'sr' });
+    uname.value = (VFI.user && VFI.user.email) || '';
     var form = h('form', { novalidate: true, class: 'pw-form' }, [
+      uname,
       msg,
-      h('div', { class: 'field' }, [h('label', { for: ids.cur, text: 'Current password' }), cur, curErr]),
-      h('div', { class: 'field' }, [h('label', { for: ids.nw, text: 'New password' }), nw, hint, nwErr]),
-      h('div', { class: 'field' }, [h('label', { for: ids.cf, text: 'Confirm new password' }), cf, cfErr]),
+      h('div', { class: 'field' }, [h('label', { for: ids.cur, text: 'Current password' }), VFI.pwToggle(cur), curErr]),
+      h('div', { class: 'field' }, [h('label', { for: ids.nw, text: 'New password' }), VFI.pwToggle(nw), hint, nwErr]),
+      h('div', { class: 'field' }, [h('label', { for: ids.cf, text: 'Confirm new password' }), VFI.pwToggle(cf), cfErr]),
       submit
     ]);
     function setErr(el, input, m) { el.hidden = !m; el.textContent = m || ''; if (m) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }

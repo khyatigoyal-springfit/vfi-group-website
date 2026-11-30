@@ -206,6 +206,18 @@
     ]);
     var summaryBox = h('div', { class: 'err-summary', hidden: true, tabIndex: -1 });
 
+    // Phones: the status bar is pinned to the bottom. Publish its height so content, toasts and focus scrolling clear it.
+    var rootEl = document.documentElement, barRO = null;
+    function syncBarH() {
+      var fixed = bar.isConnected && window.getComputedStyle(bar).position === 'fixed';
+      rootEl.style.setProperty('--bar-h', fixed ? bar.offsetHeight + 'px' : '0px');
+      rootEl.classList.toggle('has-bar', fixed);
+    }
+    rootEl.classList.add('in-editor');
+    window.addEventListener('resize', syncBarH);
+    window.addEventListener('orientationchange', syncBarH);
+    if (window.ResizeObserver) { barRO = new ResizeObserver(syncBarH); barRO.observe(bar); }
+
     function refreshStatus() {
       var text, cls;
       var nErr = Object.keys(S.errors).length;
@@ -421,7 +433,12 @@
           });
         });
       },
-      unmount: function () { document.removeEventListener('keydown', onKey); view = null; }
+      unmount: function () {
+        document.removeEventListener('keydown', onKey); view = null;
+        window.removeEventListener('resize', syncBarH); window.removeEventListener('orientationchange', syncBarH);
+        if (barRO) barRO.disconnect();
+        rootEl.classList.remove('in-editor', 'has-bar'); rootEl.style.removeProperty('--bar-h');
+      }
     };
   }
 

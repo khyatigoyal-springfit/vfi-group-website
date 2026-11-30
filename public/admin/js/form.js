@@ -289,6 +289,7 @@
     if (t === 'textarea') {
       input = h('textarea', { id: shell.id, rows: max > 400 ? 5 : 3 });
       input.value = typeof cur === 'string' ? cur : '';
+      VFI.autogrow(input);
     } else if (t === 'select') {
       input = h('select', { id: shell.id });
       if (!f.required) input.appendChild(h('option', { value: '', text: '— Not set —' }));
@@ -302,7 +303,7 @@
       return renderImage(f, obj, path, ctx, shell, validateNow, commit);
     } else {
       input = h('input', { id: shell.id, type: t === 'email' ? 'email' : t === 'tel' ? 'tel' : 'text', autocomplete: t === 'email' ? 'email' : t === 'tel' ? 'tel' : 'off' });
-      if (t === 'url') input.setAttribute('inputmode', 'url');
+      if (t === 'url') { input.setAttribute('inputmode', 'url'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('autocorrect', 'off'); input.setAttribute('spellcheck', 'false'); }
       if (t === 'email') input.setAttribute('spellcheck', 'false');
       input.value = typeof cur === 'string' ? cur : '';
     }
@@ -403,6 +404,14 @@
     }
   }
 
+  /** Move/duplicate/remove button: icon + short label (the label shows on phones; desktop keeps the compact icon). */
+  function actBtn(icon, label, cls, onClick, attrs) {
+    var b = VFI.btn('', cls, onClick, attrs);
+    if (icon) b.appendChild(h('span', { class: 'ico', 'aria-hidden': 'true', text: icon }));
+    b.appendChild(h('span', { class: icon ? 'lbl' : '', text: label }));
+    return b;
+  }
+
   /* ----- string list ----- */
   function renderStringList(f, obj, path, ctx) {
     var fallback = [];
@@ -441,9 +450,9 @@
         }
         input.addEventListener('blur', check);
         var last = i === arr().length - 1;
-        var up = VFI.btn('↑', 'btn-icon', function () { move(i, -1, 'up'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' up', 'aria-disabled': i === 0 ? 'true' : null, dataset: { act: 'up' } });
-        var down = VFI.btn('↓', 'btn-icon', function () { move(i, 1, 'down'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' down', 'aria-disabled': last ? 'true' : null, dataset: { act: 'down' } });
-        var rm = VFI.btn('Remove', 'btn-icon btn-text', function () { arr().splice(i, 1); ctx.changed(path, f); render(); VFI.announce('Removed. ' + arr().length + ' items remain.'); var ins = ol.querySelectorAll('input'); (ins[Math.min(i, ins.length - 1)] || addBtn).focus(); }, { 'aria-label': 'Remove ' + sNoun + ' ' + (i + 1) });
+        var up = actBtn('↑', 'Up', 'btn-icon', function () { move(i, -1, 'up'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' up', 'aria-disabled': i === 0 ? 'true' : null, dataset: { act: 'up' } });
+        var down = actBtn('↓', 'Down', 'btn-icon', function () { move(i, 1, 'down'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' down', 'aria-disabled': last ? 'true' : null, dataset: { act: 'down' } });
+        var rm = actBtn('', 'Remove', 'btn-icon btn-text', function () { arr().splice(i, 1); ctx.changed(path, f); render(); VFI.announce('Removed. ' + arr().length + ' items remain.'); var ins = ol.querySelectorAll('input'); (ins[Math.min(i, ins.length - 1)] || addBtn).focus(); }, { 'aria-label': 'Remove ' + sNoun + ' ' + (i + 1) });
         ctx.reg[p] = { focusEl: input, node: input, setError: function (m) { e.textContent = m || ''; e.hidden = !m; if (m) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); } };
         if (ctx.errors[p]) { e.textContent = ctx.errors[p]; e.hidden = false; input.setAttribute('aria-invalid', 'true'); }
         ol.appendChild(h('li', { class: 'srow' }, [h('div', { class: 'srow-in' }, [input, up, down, rm]), e]));
@@ -545,8 +554,8 @@
       refreshTitle();
       var toggle = h('button', { type: 'button', class: 'card-toggle', 'aria-expanded': open ? 'true' : 'false', 'aria-controls': bodyId }, [chev, noEl, titleEl]);
       var labelFor = function () { return noun + ' ' + (i + 1); };
-      var up = VFI.btn('↑', 'btn-icon', function () { move(i, -1); }, { 'aria-label': 'Move ' + labelFor() + ' up', title: 'Move up', 'aria-disabled': i === 0 ? 'true' : null, dataset: { act: 'up' } });
-      var down = VFI.btn('↓', 'btn-icon', function () { move(i, 1); }, { 'aria-label': 'Move ' + labelFor() + ' down', title: 'Move down', 'aria-disabled': i === n - 1 ? 'true' : null, dataset: { act: 'down' } });
+      var up = actBtn('↑', 'Up', 'btn-icon', function () { move(i, -1); }, { 'aria-label': 'Move ' + labelFor() + ' up', title: 'Move up', 'aria-disabled': i === 0 ? 'true' : null, dataset: { act: 'up' } });
+      var down = actBtn('↓', 'Down', 'btn-icon', function () { move(i, 1); }, { 'aria-label': 'Move ' + labelFor() + ' down', title: 'Move down', 'aria-disabled': i === n - 1 ? 'true' : null, dataset: { act: 'down' } });
       var dup = VFI.btn('Duplicate', 'btn-icon btn-text', function () { duplicate(i); }, { 'aria-label': 'Duplicate ' + labelFor() });
       var rm = VFI.btn('Remove', 'btn-icon btn-text btn-del', function () { remove(i, item); }, { 'aria-label': 'Remove ' + labelFor() });
       var errBadge = h('span', { class: 'card-err', hidden: true, text: 'Needs attention' });

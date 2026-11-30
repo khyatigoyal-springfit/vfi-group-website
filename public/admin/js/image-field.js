@@ -10,13 +10,13 @@
   VFI.imageControl = function (opts) {
     var f = opts.field;
     var thumb = h('div', { class: 'img-thumb' });
-    var input = h('input', { type: 'text', id: opts.id, class: 'img-path', autocomplete: 'off', spellcheck: 'false', placeholder: '/assets/… or choose an uploaded image', 'aria-describedby': opts.describedBy });
+    var input = h('input', { type: 'text', id: opts.id, class: 'img-path', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', inputmode: 'url', placeholder: '/assets/… or choose an uploaded image', 'aria-describedby': opts.describedBy });
     input.value = opts.get();
     var clearBtn = f.required ? null : VFI.btn('Clear', 'btn-sm btn-text', function () { setValue(''); input.focus(); }, { 'aria-label': 'Clear image for ' + (f.label || 'this field') });
     var chooseBtn = VFI.btn('Choose from media library', 'btn-sm img-choose', function () {
       VFI.media.openPicker({ current: opts.get(), onPick: function (m) { setValue(m.url); input.focus(); VFI.announce('Image selected: ' + (m.alt || 'uploaded image')); } });
     });
-    var upBtn = VFI.btn('Upload new', 'btn-sm', function () {
+    var upBtn = VFI.btn(VFI.isTouch() ? 'Upload photo' : 'Upload new', 'btn-sm', function () {
       VFI.media.openUpload({ single: true, onDone: function (rows) { if (rows[0]) { setValue(rows[0].url); VFI.announce('Image uploaded and selected.'); } } });
     });
     var actions = h('div', { class: 'img-actions' }, [chooseBtn, upBtn, clearBtn]);

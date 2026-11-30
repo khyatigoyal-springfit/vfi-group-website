@@ -54,6 +54,7 @@
   function prepare(file) {
     var nm = file.name || 'image';
     if (file.type === 'image/svg+xml' || /\.svgz?$/i.test(nm)) return Promise.reject(userError('SVG images are not accepted. Please use a PNG, JPEG or WebP image.'));
+    if (/^image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(nm)) return Promise.reject(userError('HEIC photos cannot be used here. Choose the photo again and pick “Most Compatible” if asked, or use a JPEG or PNG.'));
     if (file.type === 'application/pdf' || /\.pdf$/i.test(nm)) return Promise.reject(userError('PDF files cannot be used here. Please use a PNG, JPEG or WebP image.'));
     return sniff(file).then(function (kind) {
       if (!kind) throw userError('“' + nm + '” is not a PNG, JPEG or WebP image.');
@@ -169,10 +170,14 @@
     var rows = [];  // {file, state, prep, error, altInput, el}
     var list = h('ul', { class: 'up-list' });
     var banner = h('p', { class: 'msg', role: 'alert', hidden: true });
-    var fileInput = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', multiple: !single, class: 'sr', tabIndex: -1, 'aria-hidden': 'true' });
+    // Touch: image/* so iOS offers the photo library and camera (it hands over JPEGs); desktop: only the formats we accept.
+    var fileInput = h('input', { type: 'file', accept: VFI.isTouch() ? 'image/*' : 'image/png,image/jpeg,image/webp', multiple: !single, class: 'sr', tabIndex: -1, 'aria-hidden': 'true' });
+    var touch = VFI.isTouch();
+    var camInput = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr', tabIndex: -1, 'aria-hidden': 'true' });
     var drop = h('div', { class: 'dropzone' }, [
-      h('p', { text: single ? 'Drop an image here, or' : 'Drop images here, or' }),
-      VFI.btn(single ? 'Choose an image' : 'Choose images', '', function () { fileInput.click(); }, { 'data-autofocus': '' }),
+      h('p', { class: 'drop-hint', text: single ? 'Drop an image here, or' : 'Drop images here, or' }),
+      VFI.btn(touch ? (single ? 'Choose photo' : 'Choose photos') : (single ? 'Choose an image' : 'Choose images'), touch ? 'btn-primary' : '', function () { fileInput.click(); }, { 'data-autofocus': '' }),
+      touch ? VFI.btn('Take photo', '', function () { camInput.click(); }) : null,
       h('p', { class: 'muted small', text: 'PNG, JPEG or WebP. Large photos are shrunk to 2000 px on the longest side before upload (maximum 4 MB).' })
     ]);
     var busy = false, finished = false, blocked = false;
@@ -180,7 +185,7 @@
     var ctrl = VFI.dialog({
       title: opts.title || (single ? 'Upload an image' : 'Upload images'),
       size: 'md',
-      body: [banner, drop, list, fileInput],
+      body: [banner, drop, list, fileInput, camInput],
       actions: [
         { label: 'Cancel', onClick: function () { if (busy) return false; } },
         { label: 'Upload', kind: 'primary', id: 'upGo', onClick: function () { return start(); } }
@@ -191,6 +196,7 @@
     goBtn.disabled = true;
     attachDrop(ctrl.el, addFiles);
     fileInput.addEventListener('change', function () { addFiles(Array.prototype.slice.call(fileInput.files)); fileInput.value = ''; });
+    camInput.addEventListener('change', function () { addFiles(Array.prototype.slice.call(camInput.files)); camInput.value = ''; });
 
     function readyRows() { return rows.filter(function (r) { return r.state === 'ready' || r.state === 'failed'; }); }
     function refreshBtn() {
@@ -209,7 +215,7 @@
       var name = h('div', { class: 'up-name', text: file.name || 'image' });
       var meta = h('div', { class: 'up-meta muted small', text: 'Checking…' });
       var altId = VFI.nextId('alt');
-      r.altInput = h('input', { type: 'text', id: altId, maxlength: 200, placeholder: 'Describe the picture for screen readers (optional)' });
+      r.altInput = h('input', { type: 'text', id: altId, maxlength: 200, enterkeyhint: 'done', placeholder: 'Describe the picture for screen readers (optional)' });
       var altWrap = h('div', { class: 'up-alt', hidden: true }, [h('label', { for: altId, class: 'small', text: 'Alt text' }), r.altInput]);
       var bar = h('progress', { max: 100, value: 0, hidden: true, 'aria-label': 'Upload progress for ' + (file.name || 'image') });
       var status = h('p', { class: 'up-status small', role: 'status' });
@@ -307,9 +313,10 @@
     var gridBox = h('div', { class: 'media-box', 'aria-busy': 'false' });
     var pagerBox = h('div');
     var notice = h('p', { class: 'msg', role: 'alert', hidden: true });
-    var upBtn = VFI.btn('Upload images', 'btn-primary', function () { openUpload({ onDone: function () { load(1); } }); });
+    var fine = !VFI.isTouch();
+    var upBtn = VFI.btn(fine ? 'Upload images' : 'Choose photos', 'btn-primary', function () { openUpload({ onDone: function () { load(1); } }); });
     var wrap = h('div', { class: 'wrap media-page' }, [
-      VFI.pageHead('Media library', 'Pictures you can use in any image field. Drag files onto this page to upload.', [upBtn]),
+      VFI.pageHead('Media library', 'Pictures you can use in any image field.' + (fine ? ' Drag files onto this page to upload.' : ''), [upBtn]),
       h('p', { class: 'muted small media-note', text: 'Images used by the live site or saved versions can’t be deleted.' }),
       notice, gridBox, pagerBox
     ]);
@@ -336,7 +343,7 @@
     function render() {
       VFI.clear(gridBox); VFI.clear(pagerBox);
       if (!state.rows.length) {
-        gridBox.appendChild(VFI.stateBox('No images yet', 'Upload a PNG, JPEG or WebP picture to get started.', [VFI.btn('Upload images', 'btn-primary', function () { openUpload({ onDone: function () { load(1); } }); })]));
+        gridBox.appendChild(VFI.stateBox('No images yet', 'Upload a PNG, JPEG or WebP picture to get started.', [VFI.btn(fine ? 'Upload images' : 'Choose photos', 'btn-primary', function () { openUpload({ onDone: function () { load(1); } }); })]));
         return;
       }
       var grid = h('ul', { class: 'media-grid' });
@@ -364,7 +371,7 @@
     }
     function editAlt(m, altP) {
       var id = VFI.nextId('alt');
-      var input = h('input', { type: 'text', id: id, maxlength: 200 });
+      var input = h('input', { type: 'text', id: id, maxlength: 200, enterkeyhint: 'done' });
       input.value = m.alt || '';
       var err = h('p', { class: 'ferr', hidden: true });
       VFI.dialog({
@@ -446,17 +453,27 @@
     var grid = h('ul', { class: 'pick-grid' });
     var status = h('p', { class: 'muted', role: 'status' });
     var more = VFI.btn('Show more', '', function () { load(state.page + 1); });
+    var fid = VFI.nextId('pf');
+    var filter = h('input', { type: 'search', id: fid, placeholder: 'Search by file name or description', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'search', 'aria-label': 'Search the media library' });
+    var noMatch = h('p', { class: 'muted pick-none', role: 'status', hidden: true, text: 'No pictures match that search.' });
+    filter.addEventListener('input', applyFilter);
     var body = h('div', null, [
-      h('div', { class: 'pick-bar' }, [
+      h('div', { class: 'pick-top' }, [h('div', { class: 'pick-bar' }, [
         VFI.btn('Upload new image', 'btn-primary', function () {
           openUpload({ single: true, onDone: function (rows) { if (rows[0]) { ctrl.close(); opts.onPick(rows[0]); } } });
         }, { 'data-autofocus': '' }),
         status
       ]),
-      grid, h('div', { class: 'pick-more' }, more)
+      h('div', { class: 'pick-search' }, filter)]),
+      grid, noMatch, h('div', { class: 'pick-more' }, more)
     ]);
     var ctrl = VFI.dialog({ title: 'Choose from media library', size: 'lg', body: body, actions: [{ label: 'Cancel' }] });
     more.hidden = true;
+    function applyFilter() {
+      var q = filter.value.trim().toLowerCase(), shown = 0;
+      Array.prototype.forEach.call(grid.children, function (li) { var ok = !q || (li.dataset.q || '').indexOf(q) >= 0; li.hidden = !ok; if (ok) shown++; });
+      noMatch.hidden = !q || shown > 0 || !grid.children.length;
+    }
     function load(page) {
       status.textContent = 'Loading…';
       VFI.api('GET', '/api/admin/media?page=' + page + '&pageSize=24').then(function (j) {
@@ -466,10 +483,12 @@
             h('span', { class: 'pick-img' }, imgEl(m)),
             h('span', { class: 'pick-name', text: displayName(m) })
           ]);
-          grid.appendChild(h('li', null, b));
+          var li = h('li', { dataset: { q: (displayName(m) + ' ' + (m.alt || '')).toLowerCase() } }, b);
+          grid.appendChild(li);
         });
         state.rows = state.rows.concat(j.rows || []);
         more.hidden = state.rows.length >= state.total;
+        applyFilter();
         status.textContent = state.total ? state.total + (state.total === 1 ? ' image' : ' images') + ' in the library' : 'The library is empty. Upload your first image.';
       }, function (err) {
         status.textContent = '';

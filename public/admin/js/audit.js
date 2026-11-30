@@ -27,7 +27,7 @@
 
   function mount(ctx) {
     var state = { page: 1, total: 0, rows: [] };
-    var box = h('div', { class: 'card list-box', 'aria-busy': 'false' });
+    var box = h('div', { class: 'card list-box cards', 'aria-busy': 'false' });
     var pagerBox = h('div');
     ctx.root.appendChild(h('div', { class: 'wrap' }, [
       VFI.pageHead('Audit log', 'A read-only record of sign-ins, content changes, uploads and user changes. Newest first.', [VFI.btn('Refresh', '', function () { load(); })]),
@@ -61,11 +61,11 @@
       state.rows.forEach(function (r) {
         var failed = /failed/.test(r.action);
         tb.appendChild(h('tr', { class: failed ? 'is-bad' : '' }, [
-          h('td', { class: 'when' }, VFI.timeEl(r.at)),
-          h('td', { text: r.user_name || r.user_email || (r.user_id ? 'Unknown user' : 'System') }),
-          h('td', null, h('span', { class: 'act-chip' + (failed ? ' bad' : ''), text: actionLabel(r.action), title: r.action })),
-          h('td', { class: 'c-target', text: r.target || '—' }),
-          h('td', { class: 'c-detail muted', text: detailText(r.detail) })
+          h('td', { class: 'when c-time', 'data-label': 'Time' }, VFI.timeEl(r.at)),
+          h('td', { class: 'c-user', 'data-label': 'User', text: r.user_name || r.user_email || (r.user_id ? 'Unknown user' : 'System') }),
+          h('td', { class: 'c-action' }, h('span', { class: 'act-chip' + (failed ? ' bad' : ''), text: actionLabel(r.action), title: r.action })),
+          h('td', { class: 'c-target', 'data-label': 'Target', text: r.target || '—' }),
+          h('td', { class: 'c-detail muted', 'data-label': 'Detail', text: detailText(r.detail) })
         ]));
       });
       table.appendChild(tb);

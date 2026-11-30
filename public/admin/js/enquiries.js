@@ -46,11 +46,11 @@
     var refreshBtn = VFI.btn('Refresh', '', function () { load(); });
     var exportBtn = VFI.btn('Export CSV', 'btn-primary', function () { exportCsv(); });
     var tabsEl = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Filter by status' });
-    var qEl = h('input', { id: 'enqQ', type: 'search', placeholder: 'Search enquiries', autocomplete: 'off', maxlength: 200 });
+    var qEl = h('input', { id: 'enqQ', type: 'search', placeholder: 'Search enquiries', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'search', inputmode: 'search', maxlength: 200 });
     var qClear = h('button', { type: 'button', class: 'clear', 'aria-label': 'Clear search', text: '×', hidden: true });
     var listStatus = h('div', { class: 'sr', role: 'status', 'aria-live': 'polite' });
     var listBody = h('div');
-    var listBox = h('div', { class: 'card list-box', 'aria-busy': 'false' }, listBody);
+    var listBox = h('div', { class: 'card list-box cards', 'aria-busy': 'false' }, listBody);
     var pagerInfo = h('span', { class: 'muted' });
     var prevBtn = VFI.btn('Previous', '', function () { if (state.page > 1) { state.page--; writeUrl(true); load(); window.scrollTo(0, 0); } });
     var nextBtn = VFI.btn('Next', '', function () { state.page++; writeUrl(true); load(); window.scrollTo(0, 0); });
@@ -236,6 +236,8 @@
     var scrim = h('div', { class: 'scrim', hidden: true });
     var dTitle = h('h2', { id: 'dTitle', text: 'Enquiry' });
     var dSub = h('p', { class: 'muted' });
+    var dWho = h('p', { class: 'd-who' });
+    var dQuick = h('div', { class: 'd-quick' });
     var dClose = VFI.btn('Close', '', function () { closeDetail(); });
     var dFields = h('dl', { class: 'fields' });
     var dMsg = h('div', { class: 'msgbox' });
@@ -243,6 +245,7 @@
     STATUSES.forEach(function (s) { dStatus.appendChild(h('option', { value: s, text: LABELS[s] })); });
     var dStatusErr = h('p', { class: 'ferr', hidden: true });
     var dNotes = h('textarea', { id: 'dNotes', rows: 6, maxlength: 5000 });
+    VFI.autogrow(dNotes);
     var dCount = h('span', { text: '0' });
     var dNotesErr = h('p', { class: 'ferr', hidden: true });
     var dMsgStatus = h('p', { class: 'msg', hidden: true, role: 'status' });
@@ -255,8 +258,8 @@
       h('div', { class: 'd-actions' }, [dSave, dDirty])
     ]);
     var drawer = h('aside', { class: 'detail', id: 'enqDrawer', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'dTitle', hidden: true, tabIndex: -1 }, [
-      h('div', { class: 'd-head' }, [h('div', null, [dTitle, dSub]), dClose]),
-      h('div', { class: 'd-body' }, [dFields, h('h3', { text: 'Message' }), dMsg, dForm])
+      h('div', { class: 'd-head' }, [h('div', { class: 'd-head-text' }, [dTitle, dSub, dWho]), dClose]),
+      h('div', { class: 'd-body' }, [dQuick, dFields, h('h3', { text: 'Message' }), dMsg, dForm])
     ]);
     document.body.appendChild(scrim);
     document.body.appendChild(drawer);
@@ -267,6 +270,20 @@
     function fillDetail(row, draft) {
       dTitle.textContent = row.ref;
       dSub.textContent = 'Received ' + VFI.fmtDate(row.created_at);
+      dWho.textContent = [row.name, row.company].filter(Boolean).join(' · ');
+      VFI.clear(dQuick);
+      if (row.email) {
+        var ea = h('a', { class: 'btn btn-primary', text: 'Email ' + (row.name ? row.name.split(' ')[0] : 'sender') });
+        ea.href = 'mailto:' + encodeURIComponent(row.email).replace(/%40/g, '@');
+        dQuick.appendChild(ea);
+      }
+      var tel = String(row.phone || row.tel || '').replace(/[^0-9+]/g, '');
+      if (tel) {
+        var ta = h('a', { class: 'btn', text: 'Call' });
+        ta.href = 'tel:' + tel;
+        dQuick.appendChild(ta);
+      }
+      dQuick.hidden = !dQuick.firstChild;
       VFI.clear(dFields);
       addField('Received', VFI.timeEl(row.created_at));
       addField('Updated', VFI.timeEl(row.updated_at));
@@ -274,6 +291,7 @@
       var em;
       if (row.email) { em = h('a', { text: row.email }); em.href = 'mailto:' + encodeURIComponent(row.email).replace(/%40/g, '@'); } else em = txt('');
       addField('Email', em);
+      if (row.phone || row.tel) { var tl = h('a', { text: String(row.phone || row.tel) }); tl.href = 'tel:' + String(row.phone || row.tel).replace(/[^0-9+]/g, ''); addField('Phone', tl); }
       addField('Country', txt(row.country)); addField('Volume', txt(row.volume)); addField('Source page', txt(row.source_page));
       dMsg.textContent = msgOf(row);
       saved.status = row.status; saved.notes = row.notes || '';

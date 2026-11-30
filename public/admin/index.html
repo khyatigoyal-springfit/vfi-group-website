@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153B59">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <title>Admin | VFI Group</title>
@@ -26,10 +27,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-  <header class="top">
+  <header class="top" id="topBar">
     <div class="top-in">
-      <button type="button" id="menuBtn" class="btn btn-ghost-dk menu-btn" aria-expanded="false" aria-controls="sidenav" hidden>Menu</button>
+      <button type="button" id="menuBtn" class="btn btn-ghost-dk menu-btn" aria-expanded="false" aria-controls="sidenav" aria-label="Open menu" hidden><span class="burger" aria-hidden="true"></span><span class="menu-lbl">Menu</span></button>
       <a class="brand" href="#/" aria-label="VFI Group admin"><img src="/assets/img/logo-ivory.png" alt="VFI Group" height="26"><span class="brand-sub">Admin</span></a>
+      <p id="topTitle" class="top-title" aria-hidden="true"></p>
       <div id="topUser" class="top-user" hidden>
         <span class="who-top"><span id="userName" class="who-name"></span><span id="userRole" class="role-pill"></span></span>
         <button type="button" id="logoutBtn" class="btn btn-ghost-dk">Sign out</button>
@@ -37,7 +39,15 @@
     </div>
   </header>
   <div class="shell" id="shell">
-    <nav id="sidenav" class="side" aria-label="Main" hidden><ul id="navList" class="nav-list"></ul></nav>
+    <nav id="sidenav" class="side" aria-label="Main" hidden>
+      <div class="drawer-head"><span class="drawer-title" id="drawerTitle">Menu</span><button type="button" id="navClose" class="btn drawer-close" aria-label="Close menu">Close</button></div>
+      <ul id="navList" class="nav-list"></ul>
+      <div class="drawer-foot">
+        <p class="drawer-user"><span id="drawerName" class="drawer-name"></span><span id="drawerRole" class="role-chip"></span></p>
+        <button type="button" id="drawerLogout" class="btn btn-block">Sign out</button>
+      </div>
+    </nav>
+    <div id="navScrim" class="scrim nav-scrim" hidden></div>
     <main id="main" tabindex="-1">
       <noscript><p class="notice">This admin area needs JavaScript. Please enable it and reload.</p></noscript>
 
@@ -51,11 +61,11 @@
           <p id="loginMsg" class="msg" role="alert" hidden></p>
           <div class="field">
             <label for="loginEmail">Email</label>
-            <input id="loginEmail" name="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+            <input id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
           </div>
           <div class="field">
             <label for="loginPw">Password</label>
-            <input id="loginPw" name="password" type="password" autocomplete="current-password" required>
+            <div class="pw-wrap"><input id="loginPw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button type="button" id="loginPwToggle" class="pw-toggle" aria-controls="loginPw" aria-pressed="false" aria-label="Show password">Show</button></div>
           </div>
           <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Sign in</button>
         </form>

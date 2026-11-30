@@ -6,7 +6,7 @@
 
   function mount(ctx) {
     var state = { page: 1, total: 0, rows: [] };
-    var box = h('div', { class: 'card list-box', 'aria-busy': 'false' });
+    var box = h('div', { class: 'card list-box cards', 'aria-busy': 'false' });
     var pagerBox = h('div');
     var wrap = h('div', { class: 'wrap' }, [
       VFI.pageHead('History', 'Every time the site is published a new version is saved here. You can see what changed and go back to any earlier version.'),
@@ -36,7 +36,7 @@
     function render() {
       VFI.clear(box); VFI.clear(pagerBox);
       if (!state.rows.length) { box.appendChild(VFI.stateBox('Nothing published yet', 'Published versions will appear here.')); return; }
-      var table = h('table', { class: 'tbl' });
+      var table = h('table', { class: 'tbl hist-tbl' });
       table.appendChild(h('caption', { class: 'sr', text: 'Published versions' }));
       table.appendChild(h('thead', null, h('tr', null, ['Version', 'Note', 'Published by', 'Date', 'Actions'].map(function (t) { return h('th', { scope: 'col', text: t }); }))));
       var tb = h('tbody');
@@ -44,13 +44,13 @@
         var ver = h('td', { class: 'c-ver' }, [h('span', { class: 'ver', text: '#' + r.id }), r.is_current ? h('span', { class: 'badge b-live', text: 'Live' }) : null]);
         var actions = h('td', { class: 'c-act' }, [
           VFI.btn('View changes', 'btn-sm', function () { viewChanges(r); }, { 'aria-label': 'View changes in version ' + r.id }),
-          r.is_current ? h('span', { class: 'muted small', text: 'Current version' }) : VFI.btn('Roll back', 'btn-sm', function () { rollback(r); }, { 'aria-label': 'Roll back to version ' + r.id })
+          r.is_current ? h('span', { class: 'muted small cur-note', text: 'Current version' }) : VFI.btn('Roll back', 'btn-sm', function () { rollback(r); }, { 'aria-label': 'Roll back to version ' + r.id })
         ]);
         tb.appendChild(h('tr', { class: r.is_current ? 'is-live' : '' }, [
           ver,
-          h('td', { class: 'c-note', text: r.note || '—' }),
-          h('td', { text: r.published_by || 'System' }),
-          h('td', { class: 'when' }, VFI.timeEl(r.published_at)),
+          h('td', { class: 'c-note', text: r.note || '—', 'data-label': 'Note' }),
+          h('td', { class: 'c-by', text: r.published_by || 'System', 'data-label': 'Published by' }),
+          h('td', { class: 'when c-date', 'data-label': 'Date' }, VFI.timeEl(r.published_at)),
           actions
         ]));
       });

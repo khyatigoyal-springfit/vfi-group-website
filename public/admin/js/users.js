@@ -24,7 +24,7 @@
   function mount(ctx) {
     var me = ctx.user;
     var users = [];
-    var box = h('div', { class: 'card list-box', 'aria-busy': 'false' });
+    var box = h('div', { class: 'card list-box cards', 'aria-busy': 'false' });
     var addBtn = VFI.btn('Add user', 'btn-primary', function () { addUser(); });
     ctx.root.appendChild(h('div', { class: 'wrap' }, [
       VFI.pageHead('Users', 'People who can sign in to this admin area.', [addBtn]), box
@@ -69,10 +69,10 @@
         ]);
         tb.appendChild(h('tr', { class: u.active ? '' : 'inactive' }, [
           h('td', { class: 'c-name' }, [h('span', { class: 'who', text: u.name || '—' }), isMe ? h('span', { class: 'you', text: ' (you)' }) : null]),
-          h('td', { class: 'c-email', text: u.email }),
-          h('td', null, h('span', { class: 'role-chip r-' + u.role, text: roleLabel(u.role) })),
-          h('td', null, [h('span', { class: 'badge ' + (u.active ? 'b-contacted' : 'b-closed'), text: u.active ? 'Active' : 'Deactivated' }), u.must_change_password ? h('span', { class: 'muted small must-change', text: ' Must set new password' }) : null]),
-          h('td', { class: 'when' }, u.last_login_at ? VFI.timeEl(u.last_login_at) : h('span', { class: 'muted', text: 'Never' })),
+          h('td', { class: 'c-email', 'data-label': 'Email', text: u.email }),
+          h('td', { class: 'c-role' }, h('span', { class: 'role-chip r-' + u.role, text: roleLabel(u.role) })),
+          h('td', { class: 'c-state' }, [h('span', { class: 'badge ' + (u.active ? 'b-contacted' : 'b-closed'), text: u.active ? 'Active' : 'Deactivated' }), u.must_change_password ? h('span', { class: 'muted small must-change', text: ' Must set new password' }) : null]),
+          h('td', { class: 'when c-login', 'data-label': 'Last sign-in' }, u.last_login_at ? VFI.timeEl(u.last_login_at) : h('span', { class: 'muted', text: 'Never' })),
           actions
         ]));
       });
@@ -94,10 +94,10 @@
 
     function addUser() {
       var ids = { e: VFI.nextId('u'), n: VFI.nextId('u'), r: VFI.nextId('u'), p: VFI.nextId('u') };
-      var email = h('input', { id: ids.e, type: 'email', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+      var email = h('input', { id: ids.e, type: 'email', inputmode: 'email', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'next' });
       var name = h('input', { id: ids.n, type: 'text', autocomplete: 'off', maxlength: 120 });
       var role = roleSelect(ids.r, 'editor');
-      var pw = h('input', { id: ids.p, type: 'text', autocomplete: 'off', spellcheck: 'false', class: 'mono', 'aria-describedby': ids.p + '-h' });
+      var pw = h('input', { id: ids.p, type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', class: 'mono', 'aria-describedby': ids.p + '-h' });
       var errs = { email: h('p', { class: 'ferr', hidden: true }), name: h('p', { class: 'ferr', hidden: true }), role: h('p', { class: 'ferr', hidden: true }), password: h('p', { class: 'ferr', hidden: true }) };
       var gen = VFI.btn('Generate', 'btn-sm', function () { pw.value = generatePassword(); pw.focus(); });
       var msg = h('p', { class: 'msg', role: 'alert', hidden: true });
