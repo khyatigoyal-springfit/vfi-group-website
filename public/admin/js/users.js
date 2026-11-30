@@ -85,10 +85,14 @@
       Object.keys(map).forEach(function (k) { var e = map[k]; var m = errs && errs[k]; e.textContent = m || ''; e.hidden = !m; });
     }
 
+    function roleHelp(v) { var r = ROLES.filter(function (x) { return x.v === v; })[0]; return r ? r.help : ''; }
     function roleSelect(id, value, disabled) {
-      var sel = h('select', { id: id, disabled: disabled });
-      ROLES.forEach(function (r) { sel.appendChild(h('option', { value: r.v, text: r.label + ' – ' + r.help })); });
+      var sel = h('select', { id: id, disabled: disabled, 'aria-describedby': id + '-help' });
+      ROLES.forEach(function (r) { sel.appendChild(h('option', { value: r.v, text: r.label })); });
       sel.value = value;
+      var help = h('p', { id: id + '-help', class: 'help muted role-help', text: roleHelp(sel.value) });
+      sel.addEventListener('change', function () { help.textContent = roleHelp(sel.value); });
+      sel._help = help;
       return sel;
     }
 
@@ -108,7 +112,7 @@
           msg,
           h('div', { class: 'field' }, [h('label', { for: ids.e, text: 'Email address' }), email, errs.email]),
           h('div', { class: 'field' }, [h('label', { for: ids.n, text: 'Name' }), name, errs.name]),
-          h('div', { class: 'field' }, [h('label', { for: ids.r, text: 'Role' }), role, errs.role]),
+          h('div', { class: 'field' }, [h('label', { for: ids.r, text: 'Role' }), role, role._help, errs.role]),
           h('div', { class: 'field' }, [h('label', { for: ids.p, text: 'Initial password' }),
             h('div', { class: 'inline-row' }, [pw, gen]),
             h('p', { class: 'help muted', id: ids.p + '-h', text: 'At least 12 characters. Pass it to the person yourself; they must choose a new one when they first sign in.' }), errs.password])
@@ -153,7 +157,7 @@
           msg,
           h('p', { class: 'muted', text: u.email }),
           h('div', { class: 'field' }, [h('label', { for: ids.n, text: 'Name' }), name, errs.name]),
-          h('div', { class: 'field' }, [h('label', { for: ids.r, text: 'Role' }), role,
+          h('div', { class: 'field' }, [h('label', { for: ids.r, text: 'Role' }), role, role._help,
             isLast ? h('p', { class: 'help muted', text: 'This is the only active admin, so the role cannot be changed. Make another user an admin first.' }) : null, errs.role])
         ]),
         actions: [{ label: 'Cancel' }, {

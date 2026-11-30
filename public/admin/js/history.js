@@ -61,7 +61,7 @@
 
     function viewChanges(r) {
       var body = h('div', null, h('p', { class: 'muted', text: 'Loading…' }));
-      VFI.dialog({ title: 'Version #' + r.id, size: 'md', body: body, actions: [{ label: 'Close', kind: 'primary' }] });
+      VFI.dialog({ title: 'Version #' + r.id, size: 'md', body: body, actions: [{ label: 'Close', kind: 'primary' }], footerDesktopOnly: true });
       Promise.all([VFI.api('GET', '/api/admin/revision?id=' + r.id), VFI.loadSchema().catch(function () { return null; })]).then(function (res) {
         var j = res[0];
         var labels = VFI.publish.sectionLabels(j.changed_sections || []);

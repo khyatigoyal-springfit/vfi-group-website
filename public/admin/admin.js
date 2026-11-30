@@ -53,7 +53,8 @@
   VFI.isPhone = function () { return mq('(max-width: 720px), (pointer: coarse) and (max-height: 500px)'); };
   /** A password input with a Show/Hide button next to it. Returns the wrapper element. */
   VFI.pwToggle = function (input) {
-    var t = h('button', { type: 'button', class: 'pw-toggle', 'aria-pressed': 'false', 'aria-label': 'Show password', text: 'Show' });
+    if (!input.id) input.id = nextId('pw');
+    var t = h('button', { type: 'button', class: 'pw-toggle', 'aria-pressed': 'false', 'aria-label': 'Show password', 'aria-controls': input.id, text: 'Show' });
     t.addEventListener('click', function () {
       var show = input.type === 'password';
       input.type = show ? 'text' : 'password';
@@ -270,7 +271,7 @@
     var prevFocus = document.activeElement;
     var closed = false;
     var bodyEl = h('div', { class: 'dlg-body' }, opts.body);
-    var footer = h('div', { class: 'dlg-foot' });
+    var footer = h('div', { class: 'dlg-foot' + (opts.footerDesktopOnly ? ' dlg-foot-desk' : '') });
     var ctrl = { el: null, body: bodyEl, footer: footer };
     var buttons = [];
     var busy = false;
@@ -346,6 +347,7 @@
   function updateInert() {
     var app = $('app');
     if (dialogs.length || VFI.drawerOpen) app.setAttribute('inert', ''); else app.removeAttribute('inert');
+    document.documentElement.classList.toggle('has-dlg', dialogs.length > 0);
     setScrollLock(dialogs.length > 0 || !!VFI.drawerOpen || !!VFI.navOpen);
     dialogs.forEach(function (d, i) {
       var scr = d.el.parentNode;

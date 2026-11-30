@@ -452,7 +452,12 @@
         var last = i === arr().length - 1;
         var up = actBtn('↑', 'Up', 'btn-icon', function () { move(i, -1, 'up'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' up', 'aria-disabled': i === 0 ? 'true' : null, dataset: { act: 'up' } });
         var down = actBtn('↓', 'Down', 'btn-icon', function () { move(i, 1, 'down'); }, { 'aria-label': 'Move ' + sNoun + ' ' + (i + 1) + ' down', 'aria-disabled': last ? 'true' : null, dataset: { act: 'down' } });
-        var rm = actBtn('', 'Remove', 'btn-icon btn-text', function () { arr().splice(i, 1); ctx.changed(path, f); render(); VFI.announce('Removed. ' + arr().length + ' items remain.'); var ins = ol.querySelectorAll('input'); (ins[Math.min(i, ins.length - 1)] || addBtn).focus(); }, { 'aria-label': 'Remove ' + sNoun + ' ' + (i + 1) });
+        var rm = actBtn('', 'Remove', 'btn-icon btn-text', function () {
+          var doRemove = function () { arr().splice(i, 1); ctx.changed(path, f); render(); VFI.announce('Removed. ' + arr().length + ' items remain.'); var ins = ol.querySelectorAll('input'); (ins[Math.min(i, ins.length - 1)] || addBtn).focus(); };
+          if (cleanStr(input.value, false) === '') return doRemove();
+          VFI.confirm({ title: 'Remove this ' + sNoun + '?', message: 'Remove ' + sNoun + ' ' + (i + 1) + ' (“' + cleanStr(input.value, false).slice(0, 60) + '”)? This takes effect when you save the draft.', confirmLabel: 'Remove', danger: true })
+            .then(function (ok) { if (ok) doRemove(); else rm.focus(); });
+        }, { 'aria-label': 'Remove ' + sNoun + ' ' + (i + 1) });
         ctx.reg[p] = { focusEl: input, node: input, setError: function (m) { e.textContent = m || ''; e.hidden = !m; if (m) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); } };
         if (ctx.errors[p]) { e.textContent = ctx.errors[p]; e.hidden = false; input.setAttribute('aria-invalid', 'true'); }
         ol.appendChild(h('li', { class: 'srow' }, [h('div', { class: 'srow-in' }, [input, up, down, rm]), e]));

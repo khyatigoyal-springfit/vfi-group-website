@@ -193,6 +193,8 @@
 
     // ----- status bar
     var pill = h('span', { class: 'st-pill' });
+    var pillFull = h('span', { class: 'st-full' }), pillShort = h('span', { class: 'st-short', 'aria-hidden': 'true' });
+    pill.appendChild(pillFull); pill.appendChild(pillShort);
     var meta = h('span', { class: 'st-meta muted' });
     var statusLive = h('div', { class: 'st-text', role: 'status', 'aria-live': 'polite' }, [pill]);
     var saveBtn = VFI.btn('Save draft', 'btn-primary', function () { if (saveBtn.disabled) return; save(); });
@@ -200,9 +202,16 @@
     var publishBtn = VFI.btn('Publish…', '', function () { VFI.publish.publish(); });
     var discardBtn = VFI.btn('Discard draft', 'btn-text', function () { VFI.publish.discard(); });
     var noPub = h('span', { class: 'sr', text: 'No unpublished changes. Publish is unavailable.' });
+    var moreItems = h('div', { class: 'st-more-items', id: 'stMore' }, [discardBtn, previewBtn]);
+    var moreBtn = h('button', { type: 'button', class: 'btn st-more', 'aria-label': 'More actions', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'stMore', text: '\u22EF' });
+    function setMore(open) { moreItems.classList.toggle('open', open); moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    moreBtn.addEventListener('click', function (e) { e.stopPropagation(); setMore(!moreItems.classList.contains('open')); });
+    moreItems.addEventListener('click', function () { setMore(false); });
+    document.addEventListener('click', function (e) { if (moreItems.classList.contains('open') && !moreItems.contains(e.target)) setMore(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && moreItems.classList.contains('open')) { setMore(false); moreBtn.focus(); } });
     var bar = h('div', { class: 'statusbar' }, [
       h('div', { class: 'st-left' }, [statusLive, meta, noPub]),
-      h('div', { class: 'st-actions' }, [discardBtn, previewBtn, saveBtn, publishBtn])
+      h('div', { class: 'st-actions' }, [moreItems, saveBtn, publishBtn, moreBtn])
     ]);
     var summaryBox = h('div', { class: 'err-summary', hidden: true, tabIndex: -1 });
 
@@ -229,7 +238,8 @@
         cls = 'st-draft';
       } else { text = 'All changes published'; cls = 'st-live'; }
       if (S.saving) { text = 'Saving…'; cls = 'st-dirty'; }
-      pill.textContent = text;
+      pillFull.textContent = text;
+      pillShort.textContent = cls === 'st-error' ? 'Fix ' + nErr : cls === 'st-dirty' ? (S.saving ? 'Saving' : 'Unsaved') : cls === 'st-draft' ? 'Draft' : 'Live';
       pill.className = 'st-pill ' + cls;
       var m = [];
       if (S.by) m.push('Draft last saved by ' + S.by);
