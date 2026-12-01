@@ -221,7 +221,18 @@
     if (mo) {
       var mHelp = mo.id + '-h';
       mErr = h('p', { class: 'ferr', id: mo.id + '-e', hidden: true });
-      m = slot({ id: mo.id, field: mo.field, get: mo.get, set: mo.set, describedBy: mHelp + ' ' + mo.id + '-e', kind: 'mobile', title: opts.field.label, onChange: refresh });
+      var mSet = function (v) {
+        var had = !!mo.get();
+        mo.set(v);
+        if (had && !v && opts.focus && opts.focus.mobile) {
+          // Phone picture removed: phones fall back to the desktop picture, so drop the phone position too.
+          var hadPos = !!opts.focus.mobile.get();
+          if (hadPos) opts.focus.mobile.set('');
+          refresh();
+          VFI.announce('Phone picture removed; phones now use the desktop picture and position.');
+        }
+      };
+      m = slot({ id: mo.id, field: mo.field, get: mo.get, set: mSet, describedBy: mHelp + ' ' + mo.id + '-e', kind: 'mobile', title: opts.field.label, onChange: refresh });
       var dLabel = h('label', { for: opts.id, class: 'pic-title', text: 'Desktop picture' });
       var mLabel = h('label', { for: mo.id, class: 'pic-title', text: 'Phone picture (optional)' });
       var mHint = h('p', { class: 'help muted pic-hint', id: mHelp, text: 'Best size: 1080 × 1920 (portrait) or 1080 × 1350. Leave empty to use the desktop picture.' });
