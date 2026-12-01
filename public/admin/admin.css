@@ -755,7 +755,7 @@ html{scroll-padding-bottom:calc(var(--bar-h,0px) + 24px)}
 /* Separate desktop + phone pictures */
 .pics{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pics-head{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
-.pics-slots{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.pics-slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .pic{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pic-title{font-size:14px;font-weight:600}
 .pic-hint{margin:0;font-size:13px}
@@ -763,6 +763,12 @@ html{scroll-padding-bottom:calc(var(--bar-h,0px) + 24px)}
 .pics .img-thumb{width:100%;height:auto;aspect-ratio:16/9}
 .pics .img-thumb-m{width:100%;max-width:150px;aspect-ratio:9/16;align-self:flex-start}
 .pics .img-actions .btn{min-height:44px}
+/* Desktop width: phone thumbnail sits beside its path + buttons so both columns are a similar height */
+@media (min-width:721px){
+  .pics .pic-m .imgctl{flex-direction:row;align-items:flex-start;gap:12px}
+  .pics .pic-m .img-thumb-m{flex:0 0 150px;width:150px;max-width:none}
+  .pics .pic-m .img-side{flex:1 1 0;min-width:0}
+}
 .pos-note{margin:0;font-size:13px;color:var(--ink-2);background:#F6F3EA;border-radius:6px;padding:6px 10px}
 @media (max-width:720px){
   .pics{padding:10px}
