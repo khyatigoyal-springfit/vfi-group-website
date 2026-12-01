@@ -1003,29 +1003,95 @@
   ]
  },
  "hotels": {
-  "names": [
-   "Taj Coromandel",
-   "Taj Exotica, Andamans",
-   "The Oberoi",
-   "ITC Maurya",
-   "The Leela",
-   "JW Marriott, Mussoorie",
-   "Le Méridien",
-   "Grand Hyatt",
-   "The Lalit",
-   "The Lalit, London",
-   "Courtyard by Marriott",
-   "Fairfield by Marriott",
-   "Four Points by Sheraton",
-   "Radisson Blu",
-   "Holiday Inn",
-   "Sarovar",
-   "Lemon Tree",
-   "Royal Orchid",
-   "Fortune Park Panchwati",
-   "Red Fox",
-   "Cidade de Goa",
-   "The Local, Mexico"
+  "items": [
+   {
+    "name": "Taj Coromandel",
+    "logo": "/assets/img/hotels/taj.png"
+   },
+   {
+    "name": "Taj Exotica, Andamans",
+    "logo": "/assets/img/hotels/taj.png"
+   },
+   {
+    "name": "The Oberoi",
+    "logo": "/assets/img/hotels/oberoi.png"
+   },
+   {
+    "name": "ITC Maurya",
+    "logo": "/assets/img/hotels/itc.png"
+   },
+   {
+    "name": "The Leela",
+    "logo": "/assets/img/hotels/leela.png"
+   },
+   {
+    "name": "JW Marriott, Mussoorie",
+    "logo": "/assets/img/hotels/jw-marriott.png"
+   },
+   {
+    "name": "Le Méridien",
+    "logo": "/assets/img/hotels/le-meridien.png"
+   },
+   {
+    "name": "Grand Hyatt",
+    "logo": "/assets/img/hotels/grand-hyatt.png"
+   },
+   {
+    "name": "The Lalit",
+    "logo": "/assets/img/hotels/lalit.png"
+   },
+   {
+    "name": "The Lalit, London",
+    "logo": "/assets/img/hotels/lalit.png"
+   },
+   {
+    "name": "Courtyard by Marriott",
+    "logo": "/assets/img/hotels/courtyard.png"
+   },
+   {
+    "name": "Fairfield by Marriott",
+    "logo": "/assets/img/hotels/fairfield.png"
+   },
+   {
+    "name": "Four Points by Sheraton",
+    "logo": "/assets/img/hotels/four-points.png"
+   },
+   {
+    "name": "Radisson Blu",
+    "logo": "/assets/img/hotels/radisson-blu.png"
+   },
+   {
+    "name": "Holiday Inn",
+    "logo": "/assets/img/hotels/holiday-inn.png"
+   },
+   {
+    "name": "Sarovar",
+    "logo": "/assets/img/hotels/sarovar.png"
+   },
+   {
+    "name": "Lemon Tree",
+    "logo": "/assets/img/hotels/lemon-tree.png"
+   },
+   {
+    "name": "Royal Orchid",
+    "logo": "/assets/img/hotels/royal-orchid.png"
+   },
+   {
+    "name": "Fortune Park Panchwati",
+    "logo": "/assets/img/hotels/fortune.png"
+   },
+   {
+    "name": "Red Fox",
+    "logo": "/assets/img/hotels/red-fox.png"
+   },
+   {
+    "name": "Cidade de Goa",
+    "logo": "/assets/img/hotels/cidade-de-goa.png"
+   },
+   {
+    "name": "The Local, Mexico",
+    "logo": "/assets/img/hotels/the-local.png"
+   }
   ]
  },
  "markets": {

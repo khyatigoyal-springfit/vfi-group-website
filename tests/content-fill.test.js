@@ -151,3 +151,28 @@ test('revision view is filled; rollback to the old revision without banners work
   assert.deepEqual(st.draft, live);
   assert.ok('banners' in (await store.getPublished()).data, 'new revision stored filled');
 });
+
+// ---------------------------------------------------------------- hotels legacy upgrade (names -> items)
+const realContent = require('../public/content/default.json');
+const realSchema = require('../public/admin/content-schema.json');
+test('fillDefaults: legacy hotels.names upgrades to items (default logo by exact name, "" for custom)', () => {
+  const content = clone(realContent);
+  content.hotels = { names: ['Taj Coromandel', 'My Custom Inn', 'The Lalit'] };
+  const out = fillDefaults(content, realSchema, realContent);
+  assert.equal('names' in out.hotels, false);
+  assert.deepEqual(out.hotels.items, [
+    { name: 'Taj Coromandel', logo: '/assets/img/hotels/taj.png' },
+    { name: 'My Custom Inn', logo: '' },
+    { name: 'The Lalit', logo: '/assets/img/hotels/lalit.png' },
+  ]);
+  const v = validate(out, realSchema);
+  assert.equal(v.ok, true, JSON.stringify(v.errors));
+  assert.deepEqual(fillDefaults(out, realSchema, realContent).hotels, out.hotels, 'idempotent');
+});
+
+test('fillDefaults: existing hotels.items are left untouched', () => {
+  const content = clone(realContent);
+  content.hotels = { items: [{ name: 'Only One', logo: '' }] };
+  const out = fillDefaults(content, realSchema, realContent);
+  assert.deepEqual(out.hotels.items, [{ name: 'Only One', logo: '' }]);
+});

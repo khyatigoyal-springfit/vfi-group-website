@@ -1941,11 +1941,25 @@
    "description": "Hotel properties supplied by VFI.",
    "fields": [
     {
-     "key": "names",
-     "label": "Hotel names",
-     "type": "stringList",
-     "help": "One hotel per line.",
-     "max": 80
+     "key": "items",
+     "label": "Hotels",
+     "type": "list",
+     "fields": [
+      {
+       "key": "name",
+       "label": "Hotel / property name",
+       "type": "text",
+       "help": "Shown as the caption under the logo.",
+       "max": 80,
+       "required": true
+      },
+      {
+       "key": "logo",
+       "label": "Logo",
+       "type": "image",
+       "help": "Upload the hotel's logo (PNG with transparent background works best). Leave empty to show the name only."
+      }
+     ]
     }
    ]
   },
