@@ -50,3 +50,28 @@ Image field with focus siblings shows, under the thumbnail, a "Position" panel:
 - live crop previews: desktop banner (~16:6) and phone (~9:16) frames showing exactly what will be visible;
 - "Reset" (sets field to "") and numeric readout; keyboard: arrow keys move the point by 1% (Shift = 10%).
 - Works on touch (pointer events). Focus fields are NOT rendered as separate text inputs.
+
+## 4. Separate phone picture (v2 — owner request: "upload 2 pictures, one for desktop, one for mobile")
+
+### 4.1 Contract
+- Every image field `K` that has focus siblings (§1.3 and all `banners` entries) also gets a sibling field
+  `KMobile` of type `image`, `required: false`, schema prop `"mobileFor": "K"`, default `""`.
+  Example: `image` → `imageMobile`. Label "Phone picture (optional)", help "Upload a portrait/tall version for
+  phones. Leave empty to use the desktop picture."
+- `imagePosMobile` now positions the phone picture when `imageMobile` is set, otherwise it positions the desktop
+  picture on phones (unchanged behaviour). `imagePos` always applies to the desktop picture.
+- No backend change is needed: `image` validation and `fillDefaults` already cover new optional fields.
+
+### 4.2 Rendering (≤ 720 px uses the phone picture when set)
+- Background elements: set `--img: url("…desktop…")` and, when present, `--img-m: url("…phone…")` plus `data-img-m`;
+  CSS `background-image: var(--img)` and `@media (max-width:720px) { [data-img-m] { background-image: var(--img-m) } }`.
+  URLs quoted + encoded via `cssUrl`, sanitised with `im()`.
+- `<img>` elements: render a `<picture>` with `<source media="(max-width:720px)" srcset="…phone…">` when set.
+- When a phone picture is set, built-in phone crop rules (map band, soft-left-crop) do not apply.
+
+### 4.3 Admin UX
+- The image field shows two picture slots side by side (stacked on phones): **Desktop picture** (required as today)
+  and **Phone picture (optional)**, each with thumbnail, Choose from media library, Upload new, Clear.
+- The Position panel's **Phone** tab positions the phone picture when set (its preview and the "Phone" crop frame use
+  the phone picture), otherwise the desktop picture (as today). The Desktop tab is unchanged.
+- Upload hint for the phone slot: "Best size: 1080 × 1920 (portrait) or 1080 × 1350".
