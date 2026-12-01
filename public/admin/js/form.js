@@ -355,10 +355,25 @@
     return out && out.desktop ? out : null;
   }
 
+  function mobileBinding(f, obj, path, ctx, siblings) {
+    var sf = null, parent = path.replace(/\.?[^.\[]+$/, '');
+    (siblings || []).some(function (x) { if (x && x.type === 'image' && x.mobileFor === f.key && x.key) { sf = x; return true; } return false; });
+    if (!sf) return null;
+    var fp = join(parent, sf.key), id = VFI.nextId('f');
+    return {
+      path: fp, id: id, field: sf,
+      get: function () { var v = obj[sf.key]; return typeof v === 'string' ? v : ''; },
+      set: function (v) { obj[sf.key] = v; ctx.changed(fp, sf); setError(ctx, fp, scalarMsg(sf, v)); },
+      describedBy: ''
+    };
+  }
+
   function renderImage(f, obj, path, ctx, shell, validateNow, commit, siblings) {
     var focus = focusBinding(f, obj, path, ctx, siblings);
+    var mob = mobileBinding(f, obj, path, ctx, siblings);
     var ctl = VFI.imageControl({
       focus: focus,
+      mobile: mob,
       id: shell.id,
       field: f,
       get: function () { var v = obj[f.key]; return typeof v === 'string' ? v : ''; },
@@ -368,6 +383,10 @@
     shell.finish(ctl.node);
     ctx.reg[path] = { focusEl: ctl.focusEl, node: shell.node, setError: function (m) { shell.show(ctl.focusEl, m); } };
     if (ctx.errors[path]) shell.show(ctl.focusEl, ctx.errors[path]);
+    if (mob) {
+      ctx.reg[mob.path] = { focusEl: ctl.mobileEl, node: shell.node, setError: function (m) { ctl.setMobileError(m); } };
+      if (ctx.errors[mob.path]) ctl.setMobileError(ctx.errors[mob.path]);
+    }
     if (focus) ['desktop', 'mobile'].forEach(function (d) {
       if (!focus[d]) return;
       var fp = focus[d].path;
@@ -428,6 +447,7 @@
   function renderAny(f, obj, parentPath, ctx, origField, siblings) {
     var path = join(parentPath, f.key);
     if (f.type === 'focus') return null; // rendered inside the image field's Position panel
+    if (f.type === 'image' && f.mobileFor && (siblings || []).some(function (sf) { return sf && sf.type === 'image' && sf.key === f.mobileFor; })) return null; // rendered inside the desktop image field's Pictures block
     var fl = origField || f;
     switch (f.type) {
       case 'object': return renderObject(f, obj, path, ctx);

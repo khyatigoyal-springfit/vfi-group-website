@@ -590,6 +590,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Background photo — desktop position",
        "type": "focus",
@@ -737,6 +745,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -773,6 +789,14 @@
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -813,6 +837,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -849,6 +881,14 @@
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -889,6 +929,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -925,6 +973,14 @@
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -965,6 +1021,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -1000,6 +1064,14 @@
        "label": "Photo",
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP."
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -1040,6 +1112,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -1076,6 +1156,14 @@
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -1116,6 +1204,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -1154,6 +1250,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Photo — desktop position",
        "type": "focus",
@@ -1190,6 +1294,14 @@
        "type": "image",
        "help": "Wide photo, at least 1600 px across. Upload a JPG or WebP.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",
@@ -1418,6 +1530,14 @@
        "help": "Photo for the Brands page section. Leave empty to skip the section."
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Brand photo — desktop position",
        "type": "focus",
@@ -1504,6 +1624,14 @@
        "required": true
       },
       {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
        "key": "imagePos",
        "label": "Card photo — desktop position",
        "type": "focus",
@@ -1564,6 +1692,14 @@
        "type": "image",
        "help": "Square-ish photo, at least 960 px across.",
        "required": true
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
       },
       {
        "key": "imagePos",

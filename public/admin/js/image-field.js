@@ -17,7 +17,7 @@
 
   /**
    * Position (focal point) editor for one image.
-   * opts: {label, getImage() -> url, desktop:{get,set}, mobile:{get,set}|null} -> {node, refresh(), setError(device,msg)}
+   * opts: {label, getImage(device) -> url (device 'desktop'|'mobile'; mobile falls back to desktop when no phone picture), hasMobilePic() -> bool, desktop:{get,set}, mobile:{get,set}|null} -> {node, refresh(), setError(device,msg)}
    */
   function focusPanel(opts) {
     var devs = opts.mobile ? ['desktop', 'mobile'] : ['desktop'];
@@ -55,6 +55,7 @@
       VFI.announce('Position reset to default.');
       dot.focus();
     });
+    var note = h('p', { class: 'help pos-note', hidden: true, text: 'Phone uses the desktop picture \u2014 upload a phone picture above for a better fit' });
     var hint = h('p', { class: 'help muted pos-hint', id: id + '-h', text: 'Tap or drag on the picture to choose the part that must stay visible. Arrow keys nudge by 1% (Shift: 10%).' });
     var errEl = h('p', { class: 'ferr', hidden: true, role: 'alert' });
     var body = h('div', { class: 'pos-body' }, [
@@ -63,7 +64,7 @@
     ]);
     var node = h('div', { class: 'pos-panel' }, [
       h('div', { class: 'pos-head' }, [h('span', { class: 'pos-title', text: 'Position' }), tabBar]),
-      hint, empty, body, errEl
+      hint, note, empty, body, errEl
     ]);
     dot.setAttribute('aria-describedby', id + '-h');
 
@@ -72,8 +73,9 @@
     function label(p) { return 'X ' + p.x + '% · Y ' + p.y + '%'; }
 
     function paint() {
-      var url = opts.getImage();
+      var url = opts.getImage(active);
       var ok = !!url && previewable(url);
+      note.hidden = !(active === 'mobile' && opts.mobile && opts.hasMobilePic && !opts.hasMobilePic() && !!url);
       empty.hidden = ok || !!url;
       body.hidden = !ok;
       hint.hidden = !ok;
@@ -99,9 +101,8 @@
         dot.setAttribute('aria-valuenow', String(cur.x));
         dot.setAttribute('aria-valuetext', label(cur));
         dot.classList.toggle('unset', !own);
-        var bg = cssUrl(url);
-        [[frameD, effective('desktop')], [frameM, effective('mobile')]].forEach(function (a) {
-          a[0].style.backgroundImage = bg;
+        [[frameD, effective('desktop'), opts.getImage('desktop')], [frameM, effective('mobile'), opts.getImage('mobile')]].forEach(function (a) {
+          a[0].style.backgroundImage = a[2] && previewable(a[2]) ? cssUrl(a[2]) : 'none';
           a[0].style.backgroundPosition = a[1].x + '% ' + a[1].y + '%';
           a[0].setAttribute('aria-label', (a[0] === frameD ? 'Desktop' : 'Phone') + ' crop preview, ' + label(a[1]));
         });
@@ -159,32 +160,33 @@
       else setXY(c.x + dx, c.y + dy);
     });
     img.addEventListener('error', function () { empty.hidden = false; empty.textContent = 'Image not found'; body.hidden = true; });
-    img.addEventListener('load', function () { if (opts.getImage()) { empty.hidden = true; body.hidden = false; } });
+    img.addEventListener('load', function () { if (opts.getImage(active)) { empty.hidden = true; body.hidden = false; } });
 
     paint();
     return { node: node, refresh: paint, setError: function (d, m) { errors[d] = m || ''; paint(); } };
   }
 
-  /** opts: {id, field, get() -> string, set(string), describedBy, focus?: {desktop:{get,set}, mobile?:{get,set}}} -> {node, focusEl, setFocusError(device,msg)} */
-  VFI.imageControl = function (opts) {
-    var f = opts.field;
-    var thumb = h('div', { class: 'img-thumb' });
-    var input = h('input', { type: 'text', id: opts.id, class: 'img-path', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', inputmode: 'url', placeholder: '/assets/… or choose an uploaded image', 'aria-describedby': opts.describedBy });
-    input.value = opts.get();
-    var clearBtn = f.required ? null : VFI.btn('Clear', 'btn-sm btn-text', function () { setValue(''); input.focus(); }, { 'aria-label': 'Clear image for ' + (f.label || 'this field') });
+  /**
+   * One picture slot: thumbnail, path input, Choose / Upload / Clear.
+   * o: {id, field, get, set, describedBy, kind:'desktop'|'mobile', onChange}
+   */
+  function slot(o) {
+    var f = o.field;
+    var thumb = h('div', { class: 'img-thumb' + (o.kind === 'mobile' ? ' img-thumb-m' : '') });
+    var input = h('input', { type: 'text', id: o.id, class: 'img-path', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', inputmode: 'url', placeholder: '/assets/… or choose an uploaded image', 'aria-describedby': o.describedBy });
+    input.value = o.get();
+    var what = o.kind === 'mobile' ? 'phone picture' : 'image';
+    var clearBtn = f.required ? null : VFI.btn('Clear', 'btn-sm btn-text', function () { setValue(''); input.focus(); }, { 'aria-label': 'Clear ' + what + ' for ' + (o.title || f.label || 'this field') });
     var chooseBtn = VFI.btn('Choose from media library', 'btn-sm img-choose', function () {
-      VFI.media.openPicker({ current: opts.get(), onPick: function (m) { setValue(m.url); input.focus(); VFI.announce('Image selected: ' + (m.alt || 'uploaded image')); } });
+      VFI.media.openPicker({ current: o.get(), onPick: function (m) { setValue(m.url); input.focus(); VFI.announce((o.kind === 'mobile' ? 'Phone picture' : 'Image') + ' selected: ' + (m.alt || 'uploaded image')); } });
     });
     var upBtn = VFI.btn(VFI.isTouch() ? 'Upload photo' : 'Upload new', 'btn-sm', function () {
-      VFI.media.openUpload({ single: true, onDone: function (rows) { if (rows[0]) { setValue(rows[0].url); VFI.announce('Image uploaded and selected.'); } } });
+      VFI.media.openUpload({ single: true, onDone: function (rows) { if (rows[0]) { setValue(rows[0].url); VFI.announce((o.kind === 'mobile' ? 'Phone picture' : 'Image') + ' uploaded and selected.'); } } });
     });
     var actions = h('div', { class: 'img-actions' }, [chooseBtn, upBtn, clearBtn]);
-    var ctlNode = h('div', { class: 'imgctl' }, [thumb, h('div', { class: 'img-side' }, [input, actions])]);
-    var panel = opts.focus && opts.focus.desktop ? focusPanel({ label: f.label || '', getImage: opts.get, desktop: opts.focus.desktop, mobile: opts.focus.mobile || null }) : null;
-    var node = panel ? h('div', { class: 'imgwrap' }, [ctlNode, panel.node]) : ctlNode;
-
+    var node = h('div', { class: 'imgctl' }, [thumb, h('div', { class: 'img-side' }, [input, actions])]);
     function paint() {
-      var v = opts.get();
+      var v = o.get();
       VFI.clear(thumb);
       thumb.classList.remove('broken');
       if (v && previewable(v)) {
@@ -195,16 +197,56 @@
         thumb.appendChild(h('span', { class: 'img-empty', text: v ? 'No preview' : 'No image' }));
       }
       if (clearBtn) clearBtn.hidden = !v;
-      if (panel) panel.refresh();
+      if (o.onChange) o.onChange();
     }
-    function setValue(v) {
-      input.value = v;
-      opts.set(v);
-      paint();
-    }
-    input.addEventListener('input', function () { opts.set(input.value); });
+    function setValue(v) { input.value = v; o.set(v); paint(); }
+    input.addEventListener('input', function () { o.set(input.value); if (o.onChange) o.onChange(); });
     input.addEventListener('change', paint);
     paint();
-    return { node: node, focusEl: input, setFocusError: function (d, m) { if (panel) panel.setError(d, m); } };
+    return { node: node, input: input, paint: paint };
+  }
+
+  /**
+   * opts: {id, field, get, set, describedBy,
+   *        focus?: {desktop:{get,set}, mobile?:{get,set}},
+   *        mobile?: {id, field, get, set, describedBy}}   // separate phone picture (field.mobileFor)
+   * -> {node, focusEl, mobileEl, setFocusError(device,msg), setMobileError(msg)}
+   */
+  VFI.imageControl = function (opts) {
+    var mo = opts.mobile || null;
+    var panel = null;
+    function refresh() { if (panel) panel.refresh(); }
+    var d = slot({ id: opts.id, field: opts.field, get: opts.get, set: opts.set, describedBy: opts.describedBy, kind: 'desktop', title: opts.field.label, onChange: refresh });
+    var m = null, mErr = null, group = null;
+    if (mo) {
+      var mHelp = mo.id + '-h';
+      mErr = h('p', { class: 'ferr', id: mo.id + '-e', hidden: true });
+      m = slot({ id: mo.id, field: mo.field, get: mo.get, set: mo.set, describedBy: mHelp + ' ' + mo.id + '-e', kind: 'mobile', title: opts.field.label, onChange: refresh });
+      var dLabel = h('label', { for: opts.id, class: 'pic-title', text: 'Desktop picture' });
+      var mLabel = h('label', { for: mo.id, class: 'pic-title', text: 'Phone picture (optional)' });
+      var mHint = h('p', { class: 'help muted pic-hint', id: mHelp, text: 'Best size: 1080 × 1920 (portrait) or 1080 × 1350. Leave empty to use the desktop picture.' });
+      group = h('div', { class: 'pics' }, [
+        h('div', { class: 'pics-head', text: 'Pictures' }),
+        h('div', { class: 'pics-slots' }, [
+          h('div', { class: 'pic pic-d' }, [dLabel, d.node]),
+          h('div', { class: 'pic pic-m' }, [mLabel, mHint, m.node, mErr])
+        ])
+      ]);
+    }
+    var hasFocus = opts.focus && opts.focus.desktop;
+    if (hasFocus) {
+      panel = focusPanel({
+        label: opts.field.label || '',
+        getImage: function (dev) { var dv = opts.get(); return dev === 'mobile' ? ((mo && mo.get()) || dv) : dv; },
+        hasMobilePic: function () { return !!(mo && mo.get()); },
+        desktop: opts.focus.desktop, mobile: opts.focus.mobile || null
+      });
+    }
+    var node = (group || panel) ? h('div', { class: 'imgwrap' }, [group || d.node, panel ? panel.node : null]) : d.node;
+    return {
+      node: node, focusEl: d.input, mobileEl: m ? m.input : null,
+      setFocusError: function (dev, msg) { if (panel) panel.setError(dev, msg); },
+      setMobileError: function (msg) { if (!mErr) return; mErr.textContent = msg || ''; mErr.hidden = !msg; if (msg) m.input.setAttribute('aria-invalid', 'true'); else m.input.removeAttribute('aria-invalid'); }
+    };
   };
 })();
