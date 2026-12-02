@@ -698,3 +698,53 @@ picture{display:contents}
   .slide .bg[data-pos-m],.split .ph .bg[data-pos-m],.bleed .bg[data-pos-m],.phead .bg[data-pos-m]{background-position:var(--pos-m)}
   .card .im img[data-pos-m],.fim img[data-pos-m],.fim.wide img[data-pos-m],img.wide[data-pos-m]{object-position:var(--pos-m)}
 }
+
+/* ===== dark theme: logos / images of text on a light plate ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftx .blogo:not(.dk){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}}
+:root[data-theme="dark"] .ftx .blogo:not(.dk){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}
+
+/* ===== dark theme: controls, forms, buttons, cert icons ===== */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .light .cta.pri{background:var(--ivory);color:var(--black)}
+  :root:not([data-theme="light"]) .light .cta.sec{border-color:rgba(244,241,233,.5);color:var(--ink)}
+  :root:not([data-theme="light"]) .cert img{background:#F4F1E9;box-sizing:content-box;width:18px;height:18px;padding:3px}
+  :root:not([data-theme="light"]) .tabs button, :root:not([data-theme="light"]) .chips button, :root:not([data-theme="light"]) .applist button, :root:not([data-theme="light"]) .light .tabs button{border-color:rgba(244,241,233,.3)}
+  :root:not([data-theme="light"]) .fl input, :root:not([data-theme="light"]) .fl select, :root:not([data-theme="light"]) .fl textarea{background:rgba(244,241,233,.07);border-bottom-color:rgba(244,241,233,.6)}
+  :root:not([data-theme="light"]) .fl input::placeholder, :root:not([data-theme="light"]) .fl textarea::placeholder{color:var(--ink-2);opacity:1}
+  :root:not([data-theme="light"]) .fl select option{color:var(--ink);background:#26292D}
+  :root:not([data-theme="light"]) .fl.bad input, :root:not([data-theme="light"]) .fl.bad textarea, :root:not([data-theme="light"]) .fl.bad select{border-bottom-color:var(--butter)}
+  :root:not([data-theme="light"]) .fl input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px #26292D inset}
+  :root:not([data-theme="light"]) .fl input:focus, :root:not([data-theme="light"]) .fl select:focus, :root:not([data-theme="light"]) .fl textarea:focus{border-bottom-color:var(--butter)}
+  :root:not([data-theme="light"]) .cta.pri:focus-visible, :root:not([data-theme="light"]) .cta.sec:focus-visible{outline-color:var(--butter)}
+}
+:root[data-theme="dark"] .light .cta.pri{background:var(--ivory);color:var(--black)}
+:root[data-theme="dark"] .light .cta.sec{border-color:rgba(244,241,233,.5);color:var(--ink)}
+:root[data-theme="dark"] .cert img{background:#F4F1E9;box-sizing:content-box;width:18px;height:18px;padding:3px}
+:root[data-theme="dark"] .tabs button, :root[data-theme="dark"] .chips button, :root[data-theme="dark"] .applist button, :root[data-theme="dark"] .light .tabs button{border-color:rgba(244,241,233,.3)}
+:root[data-theme="dark"] .fl input, :root[data-theme="dark"] .fl select, :root[data-theme="dark"] .fl textarea{background:rgba(244,241,233,.07);border-bottom-color:rgba(244,241,233,.6)}
+:root[data-theme="dark"] .fl input::placeholder, :root[data-theme="dark"] .fl textarea::placeholder{color:var(--ink-2);opacity:1}
+:root[data-theme="dark"] .fl select option{color:var(--ink);background:#26292D}
+:root[data-theme="dark"] .fl.bad input, :root[data-theme="dark"] .fl.bad textarea, :root[data-theme="dark"] .fl.bad select{border-bottom-color:var(--butter)}
+:root[data-theme="dark"] .fl input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px #26292D inset}
+:root[data-theme="dark"] .fl input:focus, :root[data-theme="dark"] .fl select:focus, :root[data-theme="dark"] .fl textarea:focus{border-bottom-color:var(--butter)}
+:root[data-theme="dark"] .cta.pri:focus-visible, :root[data-theme="dark"] .cta.sec:focus-visible{outline-color:var(--butter)}
+@media (prefers-color-scheme:dark){@media (hover:hover) and (pointer:fine){
+  :root:not([data-theme="light"]) .light .cta.pri:hover{background:#fff}
+  :root:not([data-theme="light"]) .light .cta.sec:hover{border-color:var(--ivory);background:rgba(244,241,233,.08)}
+  :root:not([data-theme="light"]) .light .tabs button:hover, :root:not([data-theme="light"]) .chips button:hover{border-color:var(--ivory)}
+}}
+@media (hover:hover) and (pointer:fine){
+:root[data-theme="dark"] .light .cta.pri:hover{background:#fff}
+:root[data-theme="dark"] .light .cta.sec:hover{border-color:var(--ivory);background:rgba(244,241,233,.08)}
+:root[data-theme="dark"] .light .tabs button:hover, :root[data-theme="dark"] .chips button:hover{border-color:var(--ivory)}
+}
+@media (prefers-color-scheme:dark){@media (hover:none){
+  :root:not([data-theme="light"]) .light .cta.pri:active{background:#fff}
+  :root:not([data-theme="light"]) .light .cta.sec:active{background:rgba(244,241,233,.12)}
+}}
+@media (hover:none){
+:root[data-theme="dark"] .light .cta.pri:active{background:#fff}
+:root[data-theme="dark"] .light .cta.sec:active{background:rgba(244,241,233,.12)}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-pressed="true"],:root:not([data-theme="light"]) .chips button[aria-pressed="true"],:root:not([data-theme="light"]) .applist button[aria-selected="true"]{border-color:var(--ivory)}}
+:root[data-theme="dark"] .tabs button[aria-pressed="true"],:root[data-theme="dark"] .chips button[aria-pressed="true"],:root[data-theme="dark"] .applist button[aria-selected="true"]{border-color:var(--ivory)}
