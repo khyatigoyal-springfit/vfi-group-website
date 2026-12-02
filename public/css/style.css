@@ -428,6 +428,19 @@ img.wide{width:100%;height:auto;border-radius:3px;margin-top:1rem;object-positio
   .logos,.logos.awards{grid-template-columns:repeat(2,1fr)}
   .glance{grid-template-columns:1fr}
 }
+/* foam capabilities: image column sticks beside the long list on desktop/tablet landscape; stacked below 900px */
+.foamfeat{grid-template-columns:1fr;gap:2rem;align-items:start;border-top:0;padding-bottom:0;--sticky-top:calc(env(safe-area-inset-top,0px) + var(--nav) + 56px + 1.5rem)}
+@media (min-width:901px){
+  .foamfeat{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}
+  .foamfeat .fim{position:sticky;top:var(--sticky-top);align-self:start}
+}
+@media (min-width:901px) and (max-height:520px){
+  .foamfeat{--sticky-top:calc(env(safe-area-inset-top,0px) + var(--nav) + 1.5rem)}
+}
+body.previewing .foamfeat{--sticky-top:calc(env(safe-area-inset-top,0px) + var(--nav) + 34px + 56px + 1.5rem)}
+@media (min-width:901px) and (max-height:520px){
+  body.previewing .foamfeat{--sticky-top:calc(env(safe-area-inset-top,0px) + var(--nav) + 34px + 1.5rem)}
+}
 /* foam list + presence */
 .foamlist{grid-template-columns:1fr;border-top-color:var(--line)}
 .foamlist li{border-bottom-color:var(--line);padding:1.1rem 0}
