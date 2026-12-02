@@ -173,7 +173,7 @@ $$('[data-portlogos]').forEach(h=>h.innerHTML=PLOGOS.map(([f,n])=>{const b=BRAND
 $$('[data-certs]').forEach(h=>h.innerHTML=CERTS.map(([n,d,ic])=>`<span class="cert" title="${e(d)}">${ic?`<img src="${e(im(ic))}" alt="" aria-hidden="true" width="22" height="22" loading="lazy">`:''}${e(n)}</span>`).join(''));
 $$('[data-routes]').forEach(h=>h.innerHTML=`<ul class="routes">${ROUTES.map(([t,d])=>`<li><button data-enquire="${e(t)}"><h3>${e(t)}</h3><p>${e(d)}</p><span class="chev">Enquire</span></button></li>`).join('')}</ul>`);
 $$('[data-retail]').forEach(h=>h.innerHTML=RETAIL.map(([f,n])=>`<span><img src="${e(im(f))}" alt="${e(n)}" loading="lazy" width="300" height="109"></span>`).join(''));
-$$('[data-hotels]').forEach(h=>{h.innerHTML=HOTELS.map(([n,f])=>{const l=im(f);return l?`<span class="hotel"><img src="${e(l)}" alt="" loading="lazy"><em>${e(n)}</em></span>`:`<span>${e(n)}</span>`}).join('');$$('.hotel img',h).forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.className='';s.textContent=s.textContent},{once:true}))});
+$$('[data-hotels]').forEach(h=>{h.innerHTML=HOTELS.map(([n,f])=>{const l=im(f);return l?`<span class="hotel"><img src="${e(l)}" alt="${e(n)}" loading="lazy"></span>`:`<span>${e(n)}</span>`}).join('');$$('.hotel img',h).forEach(i=>i.addEventListener('error',()=>{const s=i.parentNode;s.className='';s.textContent=i.alt},{once:true}))});
 $$('[data-awards]').forEach(h=>h.innerHTML=AWARDS.map(([f,n])=>`<span><img src="${e(im(f))}" alt="${e(n)}" title="${e(n)}" loading="lazy" width="300" height="109"></span>`).join(''));
 $('#foamList').innerHTML=FOAM.map(([t,d])=>li(t,d)).join('');
 $('#presence').innerHTML=PRESENCE.map(([t,d])=>li(t,d)).join('');

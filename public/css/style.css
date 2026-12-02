@@ -236,9 +236,8 @@ main{padding-top:calc(var(--nav))}
 .routes .chev{color:var(--ink)}
 .names{display:flex;flex-wrap:wrap;gap:0;margin-top:4rem;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .names span{flex:1 1 16%;min-width:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:1.25rem;font-weight:300;color:var(--ink-2);transition:color .3s,background .3s}
-.names .hotel{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.7rem;padding:1.6rem 1rem 1.4rem}
-.names .hotel img{display:block;height:64px;width:auto;max-width:80%;object-fit:contain}
-.names .hotel em{font-style:normal;font-size:.85rem;font-weight:400;line-height:1.35;color:var(--ink-2)}
+.names .hotel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1rem}
+.names .hotel img{display:block;height:72px;width:auto;max-width:80%;object-fit:contain}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .names .hotel img{background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}}
 :root[data-theme="dark"] .names .hotel img{background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}
 
@@ -621,9 +620,8 @@ body.scroll-lock-on{position:fixed;left:0;right:0;width:100%}
   .logos.awards img{max-width:min(100%,190px)}
   .names{display:grid;grid-template-columns:1fr 1fr;margin-top:2.4rem}
   .names span{min-width:0;padding:1.15rem .6rem;font-size:1.02rem}
-  .names .hotel{padding:1.1rem .6rem 1rem;gap:.55rem}
-  .names .hotel img{height:44px;max-width:80%}
-  .names .hotel em{font-size:.78rem}
+  .names .hotel{padding:1.1rem .6rem}
+  .names .hotel img{height:48px;max-width:80%}
   .names span:last-child:nth-child(odd){grid-column:1/-1}
   .cinfo li{grid-template-columns:1fr;gap:.15rem}
   /* wide brand architecture: scroll sideways instead of shrinking */
