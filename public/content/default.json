@@ -282,6 +282,20 @@
    "imagePosMobile": "",
    "alt": ""
   },
+  "brandsHero": {
+   "image": "",
+   "imageMobile": "",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": ""
+  },
+  "innovationHero": {
+   "image": "",
+   "imageMobile": "",
+   "imagePos": "",
+   "imagePosMobile": "",
+   "alt": ""
+  },
   "homeStory": {
    "image": "/assets/img/story/craft-hand.jpg",
    "imageMobile": "",

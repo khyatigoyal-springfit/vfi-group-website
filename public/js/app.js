@@ -121,7 +121,8 @@ const heroBtn=(cls,label,link)=>{const [k,v]=HL[link]||HL['Open enquiry form'];r
 
 /* ---------- banners (content.banners): swap image, alt and focal points; the hard-coded markup is the first-paint default ---------- */
 {const BN=O(C.banners);
-  {const b=O(BN.contactHero),host=$('[data-banner-host="contactHero"]');if(host&&im(b.image)&&!$('[data-banner]',host)){const d=document.createElement('div');d.className='bg';d.dataset.banner='contactHero';host.insertBefore(d,host.firstChild)}}
+  // optional banner pictures: the host section has no picture until content sets one (the loop below styles it)
+  ['contactHero','brandsHero','innovationHero'].forEach(k=>{const b=O(BN[k]),host=$('[data-banner-host="'+k+'"]');if(host&&im(b.image)&&!$('[data-banner]',host)){const d=document.createElement('div');d.className='bg';d.dataset.banner=k;host.insertBefore(d,host.firstChild)}});
   $$('[data-banner]').forEach(el=>{const b=O(BN[el.dataset.banner]);if(!Object.keys(b).length)return;
     const img=im(b.image),imgM=im(b.imageMobile),isImg=el.tagName==='IMG',p=FOC(b.imagePos),pm=FOC(b.imagePosMobile);
     if(img){if(isImg){if(el.getAttribute('src')!==img)el.src=img}else if(imgM){el.style.backgroundImage='';el.style.setProperty('--img','url("'+cssUrl(img)+'")')}else el.style.backgroundImage='url("'+cssUrl(img)+'")';

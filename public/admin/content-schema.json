@@ -1099,6 +1099,98 @@
      ]
     },
     {
+     "key": "brandsHero",
+     "label": "Brands page banner",
+     "type": "object",
+     "help": "Optional photo behind the heading on the Brands page. Leave empty to keep the plain dark banner.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "required": false,
+       "help": "Leave empty for no banner picture. Otherwise: wide photo, at least 1600 px across. Upload a JPG or WebP."
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
+     "key": "innovationHero",
+     "label": "Innovation page banner",
+     "type": "object",
+     "help": "Optional photo behind the heading on the Innovation page. Leave empty to keep the plain dark banner.",
+     "fields": [
+      {
+       "key": "image",
+       "label": "Photo",
+       "type": "image",
+       "required": false,
+       "help": "Leave empty for no banner picture. Otherwise: wide photo, at least 1600 px across. Upload a JPG or WebP."
+      },
+      {
+       "key": "imageMobile",
+       "label": "Phone picture (optional)",
+       "type": "image",
+       "required": false,
+       "mobileFor": "image",
+       "help": "Upload a portrait/tall version for phones. Leave empty to use the desktop picture. Best size: 1080 × 1920 (portrait) or 1080 × 1350."
+      },
+      {
+       "key": "imagePos",
+       "label": "Photo — desktop position",
+       "type": "focus",
+       "image": "image",
+       "device": "desktop",
+       "help": "Which part of the photo stays in view on computers and tablets. Click or drag on the photo; leave unset for the default."
+      },
+      {
+       "key": "imagePosMobile",
+       "label": "Photo — phone position",
+       "type": "focus",
+       "image": "image",
+       "device": "mobile",
+       "help": "Which part of the photo stays in view on phones. If unset, the desktop position is used."
+      },
+      {
+       "key": "alt",
+       "label": "Photo description",
+       "type": "text",
+       "help": "Short description for screen readers. Leave empty for a purely decorative photo.",
+       "max": 160
+      }
+     ]
+    },
+    {
      "key": "homeStory",
      "label": "Home — \"We are the true bedmakers\" photo",
      "type": "object",
