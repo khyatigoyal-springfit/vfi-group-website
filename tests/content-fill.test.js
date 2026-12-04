@@ -161,9 +161,9 @@ test('fillDefaults: legacy hotels.names upgrades to items (default logo by exact
   const out = fillDefaults(content, realSchema, realContent);
   assert.equal('names' in out.hotels, false);
   assert.deepEqual(out.hotels.items, [
-    { name: 'Taj Coromandel', logo: '/assets/img/hotels/taj.png' },
-    { name: 'My Custom Inn', logo: '' },
-    { name: 'The Lalit', logo: '/assets/img/hotels/lalit.png' },
+    { name: 'Taj Coromandel', logo: '/assets/img/hotels/taj.png', logoDark: '' },
+    { name: 'My Custom Inn', logo: '', logoDark: '' },
+    { name: 'The Lalit', logo: '/assets/img/hotels/lalit.png', logoDark: '' },
   ]);
   const v = validate(out, realSchema);
   assert.equal(v.ok, true, JSON.stringify(v.errors));
@@ -174,5 +174,26 @@ test('fillDefaults: existing hotels.items are left untouched', () => {
   const content = clone(realContent);
   content.hotels = { items: [{ name: 'Only One', logo: '' }] };
   const out = fillDefaults(content, realSchema, realContent);
-  assert.deepEqual(out.hotels.items, [{ name: 'Only One', logo: '' }]);
+  assert.deepEqual(out.hotels.items, [{ name: 'Only One', logo: '', logoDark: '' }]); // only the new optional field is added
+});
+
+test('logoDark: real schema has it on brands and hotels items; defaults carry ""; old items without it are filled and validate', () => {
+  const schema = require('../public/admin/content-schema.json');
+  const real = require('../public/content/default.json');
+  for (const sec of ['brands', 'hotels']) {
+    const items = schema.sections.find((s) => s.key === sec).fields.find((f) => f.key === 'items');
+    const ld = items.fields.find((f) => f.key === 'logoDark');
+    assert.ok(ld && ld.type === 'image' && !ld.required, sec);
+    assert.equal(ld.default, '');
+    for (const it of real[sec].items) assert.equal(it.logoDark, '', sec);
+  }
+  const old = clone(real);
+  for (const sec of ['brands', 'hotels']) for (const it of old[sec].items) delete it.logoDark;
+  const filled = fillDefaults(old, schema, real);
+  for (const sec of ['brands', 'hotels']) for (const it of filled[sec].items) assert.equal(it.logoDark, '');
+  assert.equal(validate(filled, schema).ok, true);
+  const set = clone(real); set.brands.items[0].logoDark = '/assets/img/logo-ivory.png';
+  assert.equal(validate(set, schema).ok, true);
+  set.brands.items[0].logoDark = 'https://evil.example/x.png';
+  assert.equal(validate(set, schema).ok, false);
 });

@@ -172,7 +172,7 @@
    */
   function slot(o) {
     var f = o.field;
-    var thumb = h('div', { class: 'img-thumb' + (o.kind === 'mobile' ? ' img-thumb-m' : '') });
+    var thumb = h('div', { class: 'img-thumb' + (o.kind === 'mobile' ? ' img-thumb-m' : '') + (f.key === 'logoDark' ? ' img-thumb-dark' : '') });
     var input = h('input', { type: 'text', id: o.id, class: 'img-path', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', inputmode: 'url', placeholder: '/assets/… or choose an uploaded image', 'aria-describedby': o.describedBy });
     input.value = o.get();
     var what = o.kind === 'mobile' ? 'phone picture' : 'image';

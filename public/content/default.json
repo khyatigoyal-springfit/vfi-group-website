@@ -496,6 +496,7 @@
     "tagline": "India’s most trusted premium mattress brand",
     "since": "Launched by VFI in 2009",
     "logo": "/assets/img/brands/springfit.png",
+    "logoDark": "",
     "url": "https://www.springfit.com/",
     "image": "/assets/img/story/springfit-life.jpg",
     "imageMobile": "",
@@ -521,6 +522,7 @@
     "tagline": "Sleep first class",
     "since": "With VFI since 2021",
     "logo": "/assets/img/brands/beautyrest.png",
+    "logoDark": "",
     "url": "https://www.simmonsbeautyrest.in/",
     "image": "/assets/img/story/beautyrest-life.jpg",
     "imageMobile": "",
@@ -541,6 +543,7 @@
     "tagline": "World’s most comfortable mattress",
     "since": "Part of VFI Group since 2022",
     "logo": "/assets/img/brands/serta.png",
+    "logoDark": "",
     "url": "https://www.sertaindia.com/",
     "image": "/assets/img/story/serta-life.jpg",
     "imageMobile": "",
@@ -563,6 +566,7 @@
     "tagline": "Redefining the essence of sleep",
     "since": "Launched in 2024",
     "logo": "/assets/img/brands/organa-black.png",
+    "logoDark": "",
     "url": "https://organamattress.in/",
     "image": "/assets/img/story/organa-range.jpg",
     "imageMobile": "",
@@ -582,6 +586,7 @@
     "tagline": "",
     "since": "",
     "logo": "/assets/img/brands/durfi.png",
+    "logoDark": "",
     "url": "https://www.durfi.com/",
     "image": "",
     "imageMobile": "",
@@ -597,6 +602,7 @@
     "tagline": "",
     "since": "",
     "logo": "/assets/img/brands/amore.png",
+    "logoDark": "",
     "url": "https://www.amoremattress.com/",
     "image": "",
     "imageMobile": "",
@@ -612,6 +618,7 @@
     "tagline": "Founded in Florence. Loved worldwide.",
     "since": "Italia, since 1974",
     "logo": "/assets/img/brands/milloluxe.png",
+    "logoDark": "",
     "url": "https://milloluxe.it/",
     "image": "/assets/img/story/millo-life.jpg",
     "imageMobile": "",
@@ -638,6 +645,7 @@
     "tagline": "Kuch bhi karlo. Dabega nahi.",
     "since": "Sofa foam by Springfit",
     "logo": "/assets/img/brands/nosag.png",
+    "logoDark": "",
     "url": "https://www.springfit.com/pages/nosag-foam",
     "image": "/assets/img/story/nosag-life.jpg",
     "imageMobile": "",
@@ -1006,91 +1014,113 @@
   "items": [
    {
     "name": "Taj Coromandel",
-    "logo": "/assets/img/hotels/taj.png"
+    "logo": "/assets/img/hotels/taj.png",
+    "logoDark": ""
    },
    {
     "name": "Taj Exotica, Andamans",
-    "logo": "/assets/img/hotels/taj.png"
+    "logo": "/assets/img/hotels/taj.png",
+    "logoDark": ""
    },
    {
     "name": "The Oberoi",
-    "logo": "/assets/img/hotels/oberoi.png"
+    "logo": "/assets/img/hotels/oberoi.png",
+    "logoDark": ""
    },
    {
     "name": "ITC Maurya",
-    "logo": "/assets/img/hotels/itc.png"
+    "logo": "/assets/img/hotels/itc.png",
+    "logoDark": ""
    },
    {
     "name": "The Leela",
-    "logo": "/assets/img/hotels/leela.png"
+    "logo": "/assets/img/hotels/leela.png",
+    "logoDark": ""
    },
    {
     "name": "JW Marriott, Mussoorie",
-    "logo": "/assets/img/hotels/jw-marriott.png"
+    "logo": "/assets/img/hotels/jw-marriott.png",
+    "logoDark": ""
    },
    {
     "name": "Le Méridien",
-    "logo": "/assets/img/hotels/le-meridien.png"
+    "logo": "/assets/img/hotels/le-meridien.png",
+    "logoDark": ""
    },
    {
     "name": "Grand Hyatt",
-    "logo": "/assets/img/hotels/grand-hyatt.png"
+    "logo": "/assets/img/hotels/grand-hyatt.png",
+    "logoDark": ""
    },
    {
     "name": "The Lalit",
-    "logo": "/assets/img/hotels/lalit.png"
+    "logo": "/assets/img/hotels/lalit.png",
+    "logoDark": ""
    },
    {
     "name": "The Lalit, London",
-    "logo": "/assets/img/hotels/lalit.png"
+    "logo": "/assets/img/hotels/lalit.png",
+    "logoDark": ""
    },
    {
     "name": "Courtyard by Marriott",
-    "logo": "/assets/img/hotels/courtyard.png"
+    "logo": "/assets/img/hotels/courtyard.png",
+    "logoDark": ""
    },
    {
     "name": "Fairfield by Marriott",
-    "logo": "/assets/img/hotels/fairfield.png"
+    "logo": "/assets/img/hotels/fairfield.png",
+    "logoDark": ""
    },
    {
     "name": "Four Points by Sheraton",
-    "logo": "/assets/img/hotels/four-points.png"
+    "logo": "/assets/img/hotels/four-points.png",
+    "logoDark": ""
    },
    {
     "name": "Radisson Blu",
-    "logo": "/assets/img/hotels/radisson-blu.png"
+    "logo": "/assets/img/hotels/radisson-blu.png",
+    "logoDark": ""
    },
    {
     "name": "Holiday Inn",
-    "logo": "/assets/img/hotels/holiday-inn.png"
+    "logo": "/assets/img/hotels/holiday-inn.png",
+    "logoDark": ""
    },
    {
     "name": "Sarovar",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    },
    {
     "name": "Lemon Tree",
-    "logo": "/assets/img/hotels/lemon-tree.png"
+    "logo": "/assets/img/hotels/lemon-tree.png",
+    "logoDark": ""
    },
    {
     "name": "Royal Orchid",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    },
    {
     "name": "Fortune Park Panchwati",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    },
    {
     "name": "Red Fox",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    },
    {
     "name": "Cidade de Goa",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    },
    {
     "name": "The Local, Mexico",
-    "logo": ""
+    "logo": "",
+    "logoDark": ""
    }
   ]
  },

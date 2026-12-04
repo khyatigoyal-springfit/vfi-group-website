@@ -238,8 +238,8 @@ main{padding-top:calc(var(--nav))}
 .names span{flex:1 1 16%;min-width:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:1.25rem;font-weight:300;color:var(--ink-2);transition:color .3s,background .3s}
 .names .hotel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1rem}
 .names .hotel img{display:block;height:72px;width:auto;max-width:80%;object-fit:contain}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .names .hotel img{background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}}
-:root[data-theme="dark"] .names .hotel img{background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .names .hotel img:not(.lg-dark){background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}}
+:root[data-theme="dark"] .names .hotel img:not(.lg-dark){background:#F4F1E9;border-radius:10px;padding:.5rem .8rem;box-sizing:content-box;max-width:calc(80% - 1.6rem)}
 
 /* ===== FULL-BLEED CTA ===== */
 .bleed{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
@@ -711,8 +711,8 @@ picture{display:contents}
 }
 
 /* ===== dark theme: logos / images of text on a light plate ===== */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftx .blogo:not(.dk){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}}
-:root[data-theme="dark"] .ftx .blogo:not(.dk){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftx .blogo:not(.dk):not(.lg-dark){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}}
+:root[data-theme="dark"] .ftx .blogo:not(.dk):not(.lg-dark){background:#F4F1E9;border-radius:10px;padding:.8rem 1.2rem;box-sizing:content-box;max-width:min(220px,calc(100% - 2.4rem))}
 
 /* ===== dark theme: controls, forms, buttons, cert icons ===== */
 @media (prefers-color-scheme:dark){
@@ -759,3 +759,9 @@ picture{display:contents}
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-pressed="true"],:root:not([data-theme="light"]) .chips button[aria-pressed="true"],:root:not([data-theme="light"]) .applist button[aria-selected="true"]{border-color:var(--ivory)}}
 :root[data-theme="dark"] .tabs button[aria-pressed="true"],:root[data-theme="dark"] .chips button[aria-pressed="true"],:root[data-theme="dark"] .applist button[aria-selected="true"]{border-color:var(--ivory)}
+
+/* Optional dark-theme logo (CMS field logoDark): shown instead of the normal logo + cream plate in dark mode */
+img.lg-dark{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.lg-light{display:none!important}:root:not([data-theme="light"]) img.lg-dark{display:inline!important}}
+:root[data-theme="dark"] img.lg-light{display:none!important}
+:root[data-theme="dark"] img.lg-dark{display:inline!important}

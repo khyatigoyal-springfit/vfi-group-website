@@ -1517,6 +1517,13 @@
        "help": "Upload a transparent PNG logo. Leave empty to show the brand name as text."
       },
       {
+       "key": "logoDark",
+       "label": "Logo for dark theme (optional)",
+       "type": "image",
+       "help": "A light/white version of the logo shown when the website is in dark theme. Transparent PNG works best. Leave empty to show the normal logo on a light box.",
+       "default": ""
+      },
+      {
        "key": "url",
        "label": "Brand website",
        "type": "url",
@@ -1958,6 +1965,13 @@
        "label": "Logo",
        "type": "image",
        "help": "Upload the hotel's logo (PNG with transparent background works best). Leave empty to show the name only."
+      },
+      {
+       "key": "logoDark",
+       "label": "Logo for dark theme (optional)",
+       "type": "image",
+       "help": "A light/white version of the logo shown when the website is in dark theme. Transparent PNG works best. Leave empty to show the normal logo on a light box.",
+       "default": ""
       }
      ]
     }

@@ -281,6 +281,7 @@ tr.is-live td{background:#F6FAF7}
 .imgctl{display:flex;gap:14px;align-items:flex-start}
 .img-thumb{width:112px;height:84px;flex:none;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(#EFECE4 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .img-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.img-thumb-dark{background:#1B1E21}
 .img-empty{font-size:12px;color:var(--ink-2);background:#fff;padding:2px 6px;border-radius:4px}
 .img-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .img-path{font-family:var(--mono);font-size:14px}
